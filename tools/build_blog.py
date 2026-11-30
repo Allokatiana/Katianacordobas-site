@@ -228,6 +228,7 @@ def footer(lang, prefix):
     <p class="flinks"><a href="{rel(prefix, t['home'])}">{t['home_label']}</a><span aria-hidden="true">·</span><a href="{rel(prefix, blog_path(lang))}">{t['blog_title']}</a><span aria-hidden="true">·</span><a href="{rel(prefix, t['home'])}#contact">Contact</a></p>
   </div>
 </footer>
+<script data-goatcounter="https://katianacordoba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''

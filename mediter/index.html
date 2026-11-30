@@ -708,5 +708,6 @@ syncInputs();render();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&playing&&ctx&&ctx.state!=="running"){iosUnlock();ctx.resume().catch(()=>{})}});
 window.addEventListener("hashchange",()=>{const l=location.hash.slice(1);if(T[l]&&l!==lang){lang=l;render()}});
 </script>
+<script data-goatcounter="https://katianacordoba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
