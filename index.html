@@ -3,6 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* v33 · language welcome: shown once, on a first visit from outside, on the French home page.
+   The choice is remembered; English/Spanish visitors who come back go straight to their page.
+   ?accueil in the address shows the welcome again (for testing). */
+(function(){
+  var d=document.documentElement, s=null, ref='', force=/[?&]accueil\b/.test(location.search);
+  try{ s=localStorage.getItem('kc-lang'); }catch(e){}
+  try{ ref=document.referrer ? new URL(document.referrer).host : ''; }catch(e){}
+  var internal = ref===location.host,
+      bot = /bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview|headless/i.test(navigator.userAgent);
+  if(!force){
+    if(internal){ try{ localStorage.setItem('kc-lang','fr'); }catch(e){} return; }
+    if(location.hash || bot) return;
+    if(s==='en' || s==='es'){ location.replace(s+'.html'); return; }
+    if(s) return;
+  }
+  d.classList.add('kc-gate'); window.kcGate=1;
+})();
+window.kcGateQ=[]; window.kcGateWait=function(f){ window.kcGate ? window.kcGateQ.push(f) : f(); };
+</script>
+<style>
+/* ---- language welcome (v33) ---- */
+#kcg{display:none}
+html.kc-gate,html.kc-gate body{overflow:hidden}
+html.kc-gate .hero,html.kc-gate .hero *{animation-play-state:paused!important}
+html.kc-gate #kcg{display:flex}
+#kcg{position:fixed;inset:0;z-index:2147483000;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 38%,#FFF8F0 0%,#FBF0EA 45%,#F3DCD9 100%);transition:opacity 1.3s ease,filter 1.3s ease;overflow:hidden;font-family:Figtree,system-ui,sans-serif;color:#3E3A33}
+#kcg.kcg-out{opacity:0;filter:blur(6px);pointer-events:none}
+#kcg.kcg-go{background:#FBF6F1;transition:background .9s ease}
+#kcg.kcg-go>*{opacity:0!important;transition:opacity .9s ease}
+#kcg .kcg-sun{position:absolute;left:50%;top:36%;width:min(90vw,760px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#FFEBC4 0%,rgba(248,217,196,.55) 35%,rgba(248,217,196,0) 68%);opacity:0;animation:kcgFade 3s ease .4s forwards,kcgGlow 9s ease-in-out 3.4s infinite}
+#kcg .kcg-waves{position:absolute;left:0;right:0;bottom:0;height:46%;opacity:0;animation:kcgFade 2.2s ease .1s forwards;pointer-events:none}
+#kcg .kcg-w{position:absolute;left:0;bottom:0;width:200%;max-width:none;height:100%}
+#kcg .kcg-w1{animation:kcgDrift 22s linear infinite}
+#kcg .kcg-w2{animation:kcgDrift 30s linear infinite reverse;bottom:-4%}
+#kcg .kcg-w3{animation:kcgDrift 38s linear infinite;bottom:-9%}
+#kcg .kcg-w4{animation:kcgDrift 46s linear infinite reverse;bottom:-15%}
+#kcg .kcg-lotus{position:relative;width:min(74vw,420px);margin-top:-6vh;opacity:0;transform:translateY(26px);animation:kcgRise 2.4s cubic-bezier(.2,.7,.2,1) .3s forwards}
+#kcg .kcg-lotus svg{display:block;width:100%;max-width:none;height:auto;overflow:visible;animation:kcgBob 7s ease-in-out infinite}
+#kcg .kcg-breathe{animation:kcgBreathe 8s ease-in-out 4.2s infinite;transform-origin:200px 236px;transform-box:view-box}
+#kcg .kcg-pt{transform-origin:200px 236px;transform-box:view-box;transform:rotate(calc(var(--a)*.06deg)) scaleX(.5) scaleY(.82);animation:kcgOpen 3.4s cubic-bezier(.33,0,.2,1) forwards;animation-delay:calc(1s + var(--d)*1s)}
+#kcg .kcg-greet{position:relative;margin:6px 0 0;padding:0 16px;text-align:center;font:italic 500 clamp(19px,2.6vw,24px)/1.3 "Cormorant Garamond",Georgia,serif;color:#8d6f6a;letter-spacing:.02em;opacity:0;animation:kcgFade 1.6s ease 3s forwards}
+#kcg .kcg-langs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(10px,3vw,34px);margin-top:clamp(14px,3vh,26px);padding:0 12px}
+#kcg .kcg-l{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;min-height:44px;padding:10px 18px 12px;border:0;background:none;cursor:pointer;color:#3E3A33;opacity:0;transform:translateY(12px);animation:kcgRise 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(3.5s + var(--i)*.28s);border-radius:999px;-webkit-tap-highlight-color:transparent;font:inherit}
+#kcg .kcg-l b{font:500 clamp(28px,4.6vw,40px)/1.1 "Cormorant Garamond",Georgia,serif;transition:color .5s}
+#kcg .kcg-l span{font-size:13px;letter-spacing:.04em;color:#9a8478}
+#kcg .kcg-l::after{content:"";position:absolute;left:22%;right:22%;bottom:4px;height:1px;background:linear-gradient(90deg,transparent,#C99A55,transparent);transform:scaleX(0);transition:transform .7s ease}
+#kcg .kcg-l:hover b,#kcg .kcg-l:focus-visible b,#kcg .kcg-l.kcg-hint b{color:#C26C86}
+#kcg .kcg-l:hover::after,#kcg .kcg-l:focus-visible::after,#kcg .kcg-l.kcg-hint::after{transform:scaleX(1)}
+#kcg .kcg-l:focus{outline:none}
+#kcg .kcg-l.kcg-on b{color:#C26C86;text-shadow:0 0 18px rgba(255,220,170,.9)}
+#kcg .kcg-dot{width:4px;height:4px;border-radius:50%;background:#C99A55;opacity:.5}
+@media(max-width:600px){#kcg .kcg-dot{display:none}#kcg .kcg-langs{flex-direction:column;gap:2px}#kcg .kcg-lotus{margin-top:-2vh}}
+@keyframes kcgFade{to{opacity:1}}
+@keyframes kcgRise{to{opacity:1;transform:none}}
+@keyframes kcgDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes kcgBob{50%{transform:translateY(-10px)}}
+@keyframes kcgGlow{50%{opacity:.75}}
+@keyframes kcgBreathe{50%{transform:scale(1.025)}}
+@keyframes kcgOpen{to{transform:rotate(calc(var(--a)*1deg)) scaleX(1) scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#kcg *,#kcg *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#kcg .kcg-pt{transform:rotate(calc(var(--a)*1deg))}}
+</style>
 <title>Katiana Cordoba · Accompagnement individuel, approche somatique et soins sonores · Gatineau, Ottawa</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Accompagnement individuel, approche somatique et soins sonores avec Katiana Cordoba, en personne à Gatineau, près d&#x27;Ottawa. Écoute, PNL, hypnose, méditation et bols chantants, en français, en anglais ou en espagnol.">
@@ -2203,6 +2265,90 @@ body.hl-after .godown{animation-delay:.1s}
 </style>
 </head>
 <body class="v8">
+<div id="kcg" role="dialog" aria-modal="true" aria-label="Choisissez votre langue · Choose your language · Elige tu idioma">
+  <div class="kcg-sun" aria-hidden="true"></div>
+  <div class="kcg-waves" aria-hidden="true">
+    <svg class="kcg-w kcg-w4" viewBox="0 0 2400 400" preserveAspectRatio="none"><path fill="#EED3CF" fill-opacity=".55" d="M0 170 C200 120 400 220 600 170 S1000 120 1200 170 S1600 220 1800 170 S2200 120 2400 170 V400 H0Z"/></svg>
+    <svg class="kcg-w kcg-w3" viewBox="0 0 2400 400" preserveAspectRatio="none"><path fill="#F3DED6" fill-opacity=".7" d="M0 220 C150 180 450 260 600 220 S1050 180 1200 220 S1650 260 1800 220 S2250 180 2400 220 V400 H0Z"/><path fill="none" stroke="#FFF6EE" stroke-opacity=".8" stroke-width="1.2" vector-effect="non-scaling-stroke" d="M0 222 C150 182 450 262 600 222 S1050 182 1200 222 S1650 262 1800 222 S2250 182 2400 222"/></svg>
+    <svg class="kcg-w kcg-w2" viewBox="0 0 2400 400" preserveAspectRatio="none"><path fill="#E7BFC4" fill-opacity=".55" d="M0 270 C250 235 350 300 600 270 S950 235 1200 270 S1550 300 1800 270 S2150 235 2400 270 V400 H0Z"/></svg>
+    <svg class="kcg-w kcg-w1" viewBox="0 0 2400 400" preserveAspectRatio="none"><path fill="#DFC9A8" fill-opacity=".45" d="M0 320 C200 295 400 345 600 320 S1000 295 1200 320 S1600 345 1800 320 S2200 295 2400 320 V400 H0Z"/><path fill="none" stroke="#FFF3E2" stroke-opacity=".9" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 321 C200 296 400 346 600 321 S1000 296 1200 321 S1600 346 1800 321 S2200 296 2400 321"/></svg>
+  </div>
+  <div class="kcg-lotus" aria-hidden="true">
+    <svg viewBox="0 0 400 290" focusable="false">
+      <defs>
+        <linearGradient id="kcgA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F0CB98"/><stop offset=".35" stop-color="#EDC6B6"/><stop offset=".75" stop-color="#F5DED6"/><stop offset="1" stop-color="#FCF2EC"/></linearGradient>
+        <linearGradient id="kcgB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E9B97F"/><stop offset=".3" stop-color="#DDA79C"/><stop offset=".7" stop-color="#EBC4BC"/><stop offset="1" stop-color="#F8E5DE"/></linearGradient>
+        <linearGradient id="kcgC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E2AA6C"/><stop offset=".3" stop-color="#CF918A"/><stop offset=".66" stop-color="#E0B0AA"/><stop offset="1" stop-color="#F4D8D1"/></linearGradient>
+        <linearGradient id="kcgLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A9A55"/><stop offset="1" stop-color="#5F6E34"/></linearGradient>
+        <path id="kcgP" d="M200 236 C168 196 160 128 200 70 C240 128 232 196 200 236Z"/>
+        <path id="kcgS" d="M200 236 C176 202 172 150 200 104 C228 150 224 202 200 236Z"/>
+      </defs>
+      <path d="M200 262C140 262 64 254 26 242 80 231 146 234 200 249 254 234 320 231 374 242 336 254 260 262 200 262Z" fill="url(#kcgLeaf)"/>
+      <path d="M200 255C160 255 113 251 86 246" fill="none" stroke="#C9D3A6" stroke-opacity=".6" stroke-width="1.2"/>
+      <g class="kcg-breathe">
+        <use href="#kcgP" class="kcg-pt" fill="url(#kcgA)" style="--a:-74;--d:0"/>
+        <use href="#kcgP" class="kcg-pt" fill="url(#kcgA)" style="--a:74;--d:0"/>
+        <use href="#kcgP" class="kcg-pt" fill="url(#kcgA)" style="--a:-46;--d:.12"/>
+        <use href="#kcgP" class="kcg-pt" fill="url(#kcgA)" style="--a:46;--d:.12"/>
+        <use href="#kcgP" class="kcg-pt" fill="url(#kcgB)" style="--a:-20;--d:.24"/>
+        <use href="#kcgP" class="kcg-pt" fill="url(#kcgB)" style="--a:20;--d:.24"/>
+        <use href="#kcgS" class="kcg-pt" fill="url(#kcgB)" style="--a:-58;--d:.4"/>
+        <use href="#kcgS" class="kcg-pt" fill="url(#kcgB)" style="--a:58;--d:.4"/>
+        <use href="#kcgS" class="kcg-pt" fill="url(#kcgC)" style="--a:-30;--d:.52"/>
+        <use href="#kcgS" class="kcg-pt" fill="url(#kcgC)" style="--a:30;--d:.52"/>
+        <use href="#kcgS" class="kcg-pt" fill="url(#kcgC)" style="--a:0;--d:.62"/>
+      </g>
+    </svg>
+  </div>
+  <p class="kcg-greet">Bienvenue · Welcome · Bienvenidos</p>
+  <div class="kcg-langs">
+    <button class="kcg-l" type="button" data-l="fr" lang="fr" style="--i:0"><b>Français</b><span>Entrer</span></button>
+    <i class="kcg-dot" aria-hidden="true"></i>
+    <button class="kcg-l" type="button" data-l="en" lang="en" style="--i:1"><b>English</b><span>Enter</span></button>
+    <i class="kcg-dot" aria-hidden="true"></i>
+    <button class="kcg-l" type="button" data-l="es" lang="es" style="--i:2"><b>Español</b><span>Entrar</span></button>
+  </div>
+</div>
+<script>
+(function(){
+  var g=document.getElementById('kcg'); if(!g) return;
+  if(!window.kcGate){ g.remove(); return; }
+  var d=document.documentElement, done=false,
+      nav=(navigator.language||'en').slice(0,2).toLowerCase(),
+      guess=(nav==='fr'||nav==='es')?nav:'en',
+      btns=g.querySelectorAll('.kcg-l'),
+      rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['en.html','es.html'].forEach(function(h){ var l=document.createElement('link'); l.rel='prefetch'; l.href=h; document.head.appendChild(l); });
+  setTimeout(function(){
+    var b=g.querySelector('.kcg-l[data-l="'+guess+'"]');
+    if(b){ b.classList.add('kcg-hint'); try{ b.focus({preventScroll:true}); }catch(e){} }
+  }, rm?0:4800);
+  function count(l){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'accueil-langue-'+l,title:'Langue choisie: '+l,event:true}); }catch(e){} }
+  function enter(l){
+    if(done) return; done=true;
+    try{ localStorage.setItem('kc-lang',l); }catch(e){}
+    count(l);
+    if(l!=='fr'){
+      g.classList.add('kcg-go');
+      setTimeout(function(){ location.replace(l+'.html'); }, rm?50:700);
+      return;
+    }
+    g.classList.add('kcg-out');
+    setTimeout(function(){
+      d.classList.remove('kc-gate'); window.kcGate=0; g.remove();
+      var q=window.kcGateQ||[]; window.kcGateQ=[]; q.forEach(function(f){ try{ f(); }catch(e){} });
+    }, rm?50:1300);
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ b.classList.add('kcg-on'); setTimeout(function(){ enter(b.dataset.l); }, rm?0:420); }); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape' && window.kcGate) enter('fr'); });
+  /* coming back with the browser's Back button after choosing English or Spanish: show the French page, not a blank welcome */
+  addEventListener('pageshow',function(e){
+    if(!e.persisted || !done || !window.kcGate) return;
+    d.classList.remove('kc-gate'); window.kcGate=0; if(g.parentNode) g.remove();
+    var q=window.kcGateQ||[]; window.kcGateQ=[]; q.forEach(function(f){ try{ f(); }catch(e){} });
+  });
+})();
+</script>
 <a class="skip" href="#main">Aller au contenu</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gGlow"><stop offset="0" stop-color="#FFE3B8" stop-opacity=".95"/><stop offset=".55" stop-color="#F6C9C9" stop-opacity=".35"/><stop offset="1" stop-color="#F6C9C9" stop-opacity="0"/></radialGradient>
@@ -4844,7 +4990,7 @@ size(); addEventListener('resize',size);
   }
   function markShown(){ if(shown) return; shown=performance.now(); y0=scrollY; k.classList.add('k-in'); }
   k.addEventListener('animationend',markShown);
-  setTimeout(markShown, RMm.matches ? 0 : 5200);           /* safety net if the animation event never comes */
+  (window.kcGateWait||function(f){f()})(function(){ setTimeout(markShown, RMm.matches ? 0 : 5200); });  /* v33 · waits for the language welcome */           /* safety net if the animation event never comes */
   function fly(){
     if(up) return; up=true; clearTimeout(tmr);
     var free=function(){ setTimeout(release, RMm.matches ? 300 : (Math.max(words,1)-1)*60+150+800+450); };
