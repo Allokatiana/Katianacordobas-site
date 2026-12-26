@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réserver · Katiana Cordoba</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--cream:#F4EEE3;--paper:#FBF6F1;--ink:#2F3A26;--soft:#4F4A42;--olive:#4A5A3A;--deep:#9A4A63;--blush:#EBCFC8;--serif:"Cormorant Garamond",Garamond,Georgia,serif;--sans:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+main,.in{max-width:820px;margin:auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,9vw,3.4rem)}h2{font-size:clamp(2rem,7vw,2.6rem)}h3{font-size:1.6rem;margin-top:22px}
+p{margin:0 0 14px;text-wrap:pretty}a{color:var(--deep)}img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:99px;background:var(--olive);color:var(--paper);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--ink)}.btn:disabled{background:#A9A797;cursor:default}
+.lite{background:var(--paper);color:var(--ink)}
+.back{border:0;background:none;padding:10px 0;min-height:44px;color:var(--deep);font-weight:600}
+.view{padding-block:24px 60px}
+.brand{padding-top:22px}.brand a{color:var(--ink);text-decoration:none}.brand b{font:600 1.4rem/1.1 var(--serif);display:block}.brand span{font-size:14px;color:var(--deep)}
+.hi{display:grid;grid-template-columns:1fr 120px;gap:18px;align-items:center;margin-bottom:26px}
+.hi img{border-radius:99px 99px 16px 16px;height:158px;width:120px;object-fit:cover}.hi p{margin:10px 0 0;color:var(--soft)}
+.svc{display:grid;gap:14px}.svc button{text-align:left;border:0;border-radius:22px;padding:22px;display:block;width:100%}
+.svc button:nth-child(1){background:var(--olive);color:var(--paper)}.svc button:nth-child(2){background:var(--blush)}.svc button:nth-child(3){background:#DDE0C8}
+.svc span{display:block;margin:8px 0 12px}.svc small{font-size:15px;font-weight:600}.svc h3{margin:0}
+.days{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 14px;margin:14px -4px 10px;scroll-snap-type:x proximity}
+.days button{flex:none;width:80px;padding:12px 4px;border:0;border-radius:18px;background:var(--paper);line-height:1.25;scroll-snap-align:start;font-size:15px}
+.days b{display:block;font:600 2rem/1.1 var(--serif)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0 26px}
+.times button{min-height:54px;border:0;border-radius:99px;background:var(--paper);font-weight:600}
+.days [aria-pressed=true],.times [aria-pressed=true]{background:var(--deep);color:#fff}
+label{display:block;font-weight:600;margin-bottom:16px}label small{font-weight:400;font-size:15px;color:var(--soft)}
+input,textarea{display:block;width:100%;margin-top:6px;min-height:52px;padding:12px 16px;border:1px solid #A59C8C;border-radius:14px;background:var(--paper);font-size:17px}
+.sum{background:var(--blush);border-radius:18px;padding:14px 18px;margin:16px 0 22px}
+.err{color:#8E1F3F;font-weight:600}.err:empty{display:none}
+.wait{color:var(--soft);font-style:italic}
+.pol{margin:26px 0;display:grid;gap:8px}.pol p{margin:8px 0 0}
+.rates{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.rates li{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--paper);border-radius:16px;padding:14px 18px}.rates b{text-align:right;color:var(--deep)}
+.acc{background:var(--ink);color:var(--cream);border-radius:24px;padding:26px 22px}.acc .btn{background:var(--blush);color:var(--ink);width:100%}.acc .btn:hover{background:#fff}.acc input{color:var(--ink)}.acc .err{color:#FFC9C9}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:700px){.hi{grid-template-columns:1fr 200px}.hi img{width:200px;height:240px}.svc{grid-template-columns:repeat(3,minmax(0,1fr))}.svc button{display:flex;flex-direction:column}.svc small{margin-top:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="in brand"><a href="../"><b>Katiana Cordoba</b><span>Accompagnement, soins sonores et approche somatique</span></a></div>
+<main>
+<p class="err" id="off" hidden>La réservation en ligne n’est pas encore reliée. Pour réserver, appelez-moi au 819&nbsp;635-2731.</p>
+
+<section class="view" id="v-resa">
+<div id="s1"><div class="hi"><div><h1>De quoi avez-vous besoin en ce moment&nbsp;?</h1><p>Choisissez ce qui vous parle. Si vous hésitez, appelez-moi au <a href="tel:+18196352731">819&nbsp;635-2731</a>.</p></div><img src="portrait.jpg" alt="Katiana Cordoba, souriante"></div><div class="svc" id="svc"></div></div>
+<div id="s2" hidden><button class="back" data-go="s1" id="b2">← Changer de séance</button><h2 id="t2"></h2><p id="d2" style="margin-top:12px;color:var(--soft)"></p>
+ <p class="wait" id="w2">Je regarde mes disponibilités…</p><p class="err" id="e2" role="alert"></p>
+ <div id="pick" hidden><h3>Quel jour&nbsp;?</h3><div class="days" id="days"></div><div id="tw" hidden><h3 id="dl"></h3><div class="times" id="times"></div></div><button class="btn" id="n2" disabled>Continuer</button></div></div>
+<form id="s3" hidden novalidate><button type="button" class="back" data-go="s2">← Changer l’heure</button><h2>À qui ai-je le plaisir de parler&nbsp;?</h2><p class="sum" id="sum"></p>
+ <label>Prénom et nom<input id="nom" autocomplete="name"></label><label>Courriel<input id="mail" type="email" autocomplete="email"></label><label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
+ <label><span id="ql"></span> <small>(facultatif)</small><textarea id="note" rows="3"></textarea></label><p class="err" id="err" role="alert"></p><button class="btn">Continuer vers mes politiques</button></form>
+<div id="s5" hidden><h1>C’est réservé.</h1><p class="sum" id="ok"></p><p>Un courriel de confirmation vient de partir vers <b id="okm"></b>, avec l’adresse, le stationnement et le lien pour changer l’heure au besoin. S’il n’arrive pas, regardez dans vos courriels indésirables.</p><p style="font-family:var(--serif);font-style:italic;font-size:1.6rem">À bientôt,<br>Katiana</p></div>
+</section>
+
+<section class="view" id="v-pol" hidden>
+<button class="back" id="pback" hidden>← Mes coordonnées</button>
+<h1>Avant notre rencontre</h1><p style="margin-top:14px">Voici comment je travaille, pour que tout soit clair et simple entre nous. Prenez un instant pour lire, puis acceptez en un clic.</p>
+<div class="pol">
+<h3>Si vous devez changer l’heure</h3><p>Votre séance est un moment que je garde pour vous. Si vous avez un empêchement, avisez-moi le plus tôt possible.</p>
+<ul class="rates"><li><span>24 heures ou plus à l’avance</span><b>Changement gratuit</b></li><li><span>Moins de 24 heures à l’avance</span><b>75&nbsp;$</b></li><li><span>Absence à la séance</span><b>Montant complet</b></li></ul>
+<h3>La nature de l’accompagnement</h3><p>Cette séance s’inscrit dans une démarche d’accompagnement spirituel, émotionnel et de développement personnel. Elle ne remplace pas le suivi d’un psychologue ni d’un médecin.</p>
+<h3>Votre bien-être</h3><p>Dites-moi avant la séance s’il y a quelque chose que je devrais savoir, par exemple une grossesse, un stimulateur cardiaque, de l’épilepsie, une sensibilité aux sons ou des douleurs au dos.</p></div>
+<div class="acc" id="acc"><div id="pf"><label>Votre prénom et nom<input id="pnom" autocomplete="name"></label><label>Votre courriel<input id="pmail" type="email" autocomplete="email"></label></div><p class="err" id="perr" role="alert"></p><button class="btn" id="yes">J’ai lu et j’accepte</button></div>
+<div class="sum" id="done" role="status" hidden></div>
+</section>
+
+<section class="view" id="v-gerer" hidden>
+<h1>Votre séance</h1><p class="wait" id="gw">Un instant…</p><p class="err" id="ge" role="alert"></p>
+<div id="gi" hidden><p class="sum" id="gsum"></p><p id="glate" hidden>La séance est dans moins de 24&nbsp;heures. Pour la changer, écrivez-moi ou appelez-moi au <a href="tel:+18196352731">819&nbsp;635-2731</a>.</p>
+ <div class="row" id="gbtn"><button class="btn" id="gmove">Changer l’heure</button><button class="btn lite" id="gcan">Annuler la séance</button></div>
+ <div id="gconf" hidden><p>Voulez-vous vraiment annuler cette séance&nbsp;?</p><div class="row"><button class="btn" id="gyes">Oui, annuler</button><button class="btn lite" id="gno">Non, la garder</button></div></div></div>
+</section>
+</main>
+<script>{
+const API='https://script.google.com/macros/s/AKfycbwvYanN5dgYCfRGoPndwH-VZOC-rRr7QhoT8HnD8g89Wnk2ICYHTDZ3DkDeV1pWy30X/exec';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const T={
+ ind:{n:'Accompagnement individuel',d:'Un espace pour vous déposer, y voir plus clair et vous reconnecter à vous-même.',m:'90 min · 150 $ + taxes',q:'Y a-t-il quelque chose que vous aimeriez me dire avant ?'},
+ cou:{n:'Accompagnement de couple',d:'Un espace neutre et sans jugement pour vous écouter, comprendre et vous rapprocher.',m:'90 min · 175 $ + taxes · le mercredi',q:'Quels sont vos deux prénoms, et qu’est-ce qui vous amène ?'},
+ bain:{n:'Bain sonore',d:'Confortablement installé·e, vous recevez les sons et leurs vibrations. Il n’y a rien à faire.',m:'60 min · 120 $ + taxes',q:'Y a-t-il quelque chose que je devrais savoir avant la séance ?'}};
+let st={s:null,d:null,t:null,J:[],move:false},busy=false;
+const f=(d,o)=>new Intl.DateTimeFormat('fr-CA',o).format(d),D=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)},H=t=>t.replace(':',' h ').replace(' 00','').replace(/^0/,'');
+const when=()=>f(D(st.d),{weekday:'long',day:'numeric',month:'long'})+', '+H(st.t);
+const get=p=>fetch(API+'?'+new URLSearchParams(p)).then(r=>r.json());
+const post=o=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
+const oops='Oups, la connexion n’a pas fonctionné. Réessayez, ou appelez-moi au 819 635-2731.';
+function view(v){['resa','pol','gerer'].forEach(x=>$('v-'+x).hidden=x!=v);scrollTo(0,0)}
+function step(s){['s1','s2','s3','s5'].forEach(i=>$(i).hidden=i!=s);view('resa')}
+$('svc').innerHTML=Object.keys(T).map(k=>`<button data-s="${k}"><h3>${T[k].n}</h3><span>${T[k].d}</span><small>${T[k].m}</small></button>`).join('');
+function drawPick(){
+ $('days').innerHTML=st.J.map(j=>`<button data-d="${j.d}" aria-pressed="${j.d==st.d}">${f(D(j.d),{weekday:'short'})}<b>${D(j.d).getDate()}</b>${f(D(j.d),{month:'short'})}</button>`).join('');
+ const j=st.J.find(x=>x.d==st.d);$('tw').hidden=!j;
+ if(j){$('dl').textContent=f(D(j.d),{weekday:'long',day:'numeric',month:'long'});$('times').innerHTML=j.t.map(t=>`<button data-t="${t}" aria-pressed="${t==st.t}">${H(t)}</button>`).join('')}
+ $('n2').disabled=!st.t;
+}
+function load(msg){
+ const x=T[st.s];$('t2').textContent=st.move?'Choisir une nouvelle heure':x.n;$('d2').textContent=x.m;$('ql').textContent=x.q;
+ $('b2').hidden=st.move;$('n2').textContent=st.move?'Confirmer cette nouvelle heure':'Continuer';
+ st.d=st.t=null;$('pick').hidden=true;$('w2').hidden=false;$('e2').textContent=msg||'';step('s2');
+ get(st.move?{a:'creneaux',s:st.s,g:q.get('g')}:{a:'creneaux',s:st.s}).then(r=>{$('w2').hidden=true;if(!r.ok)throw 0;st.J=r.jours;
+  if(!st.J.length){$('e2').textContent='Je n’ai plus de place libre dans les prochaines semaines pour cette séance. Appelez-moi au 819 635-2731 et on trouvera un moment.';return}
+  st.d=st.J[0].d;$('pick').hidden=false;drawPick()}).catch(()=>{$('w2').hidden=true;$('e2').textContent=oops});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s){st.s=d.s;st.move=false;load()}
+ else if(d.d){const x=$('days').scrollLeft;st.d=d.d;st.t=null;drawPick();$('days').scrollLeft=x}
+ else if(d.t){const x=$('days').scrollLeft;st.t=d.t;drawPick();$('days').scrollLeft=x;$('n2').scrollIntoView({block:'nearest'})}
+ else if(d.go)step(d.go)});
+$('n2').onclick=()=>{if(!st.move){$('sum').textContent=T[st.s].n+' · '+when();return step('s3')}
+ if(busy)return;busy=true;$('n2').textContent='Un instant…';
+ post({a:'deplacer',g:q.get('g'),k:q.get('k'),d:st.d,t:st.t}).then(r=>{busy=false;
+  if(r.ok){view('gerer');$('gbtn').hidden=true;$('gsum').textContent='C’est fait. Votre nouvelle heure : '+r.quand+'. Un courriel de confirmation vient de partir.'}
+  else if(r.err=='pris')load('Cette heure vient d’être prise. Choisissez-en une autre.');
+  else{$('e2').textContent=r.err=='tard'?'La séance est dans moins de 24 heures. Appelez-moi au 819 635-2731.':oops;$('n2').textContent='Confirmer cette nouvelle heure'}}).catch(()=>{busy=false;$('e2').textContent=oops})};
+const g=i=>$(i).value.trim();
+$('s3').onsubmit=e=>{e.preventDefault();const m=!g('nom')?['nom','Écrivez votre prénom et votre nom.']:!/^\S+@\S+\.\S+$/.test(g('mail'))?['mail','Vérifiez votre adresse courriel.']:g('tel').replace(/\D/g,'').length<10?['tel','Écrivez un numéro à 10 chiffres.']:null;
+ $('err').textContent=m?m[1]:'';if(m)return $(m[0]).focus();
+ $('pf').hidden=true;$('pback').hidden=false;$('yes').textContent='J’accepte et je réserve';$('perr').textContent='';view('pol')};
+$('pback').onclick=()=>step('s3');
+$('yes').onclick=()=>{if(busy)return;const solo=!$('pf').hidden;
+ if(solo){if(!g('pnom')||!/^\S+@\S+\.\S+$/.test(g('pmail'))){$('perr').textContent='Écrivez votre nom et votre courriel pour accepter.';return}}
+ busy=true;$('perr').textContent='';$('yes').textContent='Un instant…';
+ const call=solo?post({a:'accepter',nom:g('pnom'),mail:g('pmail')}):post({a:'reserver',s:st.s,d:st.d,t:st.t,nom:g('nom'),mail:g('mail'),tel:g('tel'),note:g('note'),accepte:true});
+ call.then(r=>{busy=false;
+  if(solo){if(!r.ok)throw 0;$('acc').hidden=true;$('done').hidden=false;$('done').textContent='Merci. Votre acceptation est enregistrée ('+r.quand+').';return}
+  if(r.ok){$('ok').textContent=T[st.s].n+' · '+r.quand;$('okm').textContent=g('mail');return step('s5')}
+  $('yes').textContent='J’accepte et je réserve';
+  if(r.err=='pris')load('Oh, cette heure vient d’être prise. Choisissez-en une autre, vos coordonnées sont gardées.');else throw 0}).catch(()=>{busy=false;$('yes').textContent=solo?'J’ai lu et j’accepte':'J’accepte et je réserve';$('perr').textContent=oops})};
+function gerer(){view('gerer');get({a:'voir',g:q.get('g'),k:q.get('k')}).then(r=>{$('gw').hidden=true;
+ if(!r.ok){$('ge').textContent='Je ne trouve pas cette séance. Elle a peut-être déjà été annulée. Au besoin, appelez-moi au 819 635-2731.';return}
+ st.s=r.s;$('gi').hidden=false;$('gsum').textContent=T[r.s].n+' · '+r.quand;$('glate').hidden=!r.tard;$('gbtn').hidden=r.tard}).catch(()=>{$('gw').hidden=true;$('ge').textContent=oops})}
+$('gmove').onclick=()=>{st.move=true;load()};
+$('gcan').onclick=()=>{$('gbtn').hidden=true;$('gconf').hidden=false};
+$('gno').onclick=()=>{$('gbtn').hidden=false;$('gconf').hidden=true};
+$('gyes').onclick=()=>{if(busy)return;busy=true;$('gyes').textContent='Un instant…';post({a:'annuler',g:q.get('g'),k:q.get('k')}).then(r=>{busy=false;$('gconf').hidden=true;
+ $('gsum').textContent=r.ok?'Votre séance est annulée, sans frais. Un courriel de confirmation vient de partir.':r.err=='tard'?'La séance est dans moins de 24 heures. Appelez-moi au 819 635-2731.':oops}).catch(()=>{busy=false;$('ge').textContent=oops})};
+if(!API){$('off').hidden=false;$('v-resa').hidden=true}
+else if(q.get('g'))gerer();else if(q.get('p')=='politiques')view('pol');
+}</script></body></html>
