@@ -40,16 +40,17 @@ input,textarea{display:block;width:100%;margin-top:6px;min-height:52px;padding:1
 .rates{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .rates li{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--paper);border-radius:16px;padding:14px 18px}.rates b{text-align:right;color:var(--deep)}
 .acc{background:var(--ink);color:var(--cream);border-radius:24px;padding:26px 22px}.acc .btn{background:var(--blush);color:var(--ink);width:100%}.acc .btn:hover{background:#fff}.acc input{color:var(--ink)}.acc .err{color:#FFC9C9}
+.nav{font-size:14px;margin-top:6px}.nav a{color:var(--deep)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 @media(min-width:700px){.hi{grid-template-columns:1fr 200px}.hi img{width:200px;height:240px}.svc{grid-template-columns:repeat(3,minmax(0,1fr))}.svc button{display:flex;flex-direction:column}.svc small{margin-top:auto}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="in brand"><a href="../"><b>Katiana Cordoba</b><span>Accompagnement, soins sonores et approche somatique</span></a></div>
+<div class="in brand"><a href="/"><b>Katiana Cordoba</b><span>Accompagnement, soins sonores et approche somatique</span></a><div class="nav"><b>Français</b> · <a href="/reserver/en/">English</a> · <a href="/reserver/es/">Español</a></div></div>
 <main>
 <p class="err" id="off" hidden>La réservation en ligne n’est pas encore reliée. Pour réserver, appelez-moi au 819&nbsp;635-2731.</p>
 
 <section class="view" id="v-resa">
-<div id="s1"><div class="hi"><div><h1>De quoi avez-vous besoin en ce moment&nbsp;?</h1><p>Choisissez ce qui vous parle. Si vous hésitez, appelez-moi au <a href="tel:+18196352731">819&nbsp;635-2731</a>.</p></div><img src="portrait.jpg" alt="Katiana Cordoba, souriante"></div><div class="svc" id="svc"></div></div>
+<div id="s1"><div class="hi"><div><h1>De quoi avez-vous besoin en ce moment&nbsp;?</h1><p>Choisissez ce qui vous parle. Si vous hésitez, appelez-moi au <a href="tel:+18196352731">819&nbsp;635-2731</a>.</p></div><img src="/reserver/portrait.jpg" alt="Katiana Cordoba, souriante"></div><div class="svc" id="svc"></div></div>
 <div id="s2" hidden><button class="back" data-go="s1" id="b2">← Changer de séance</button><h2 id="t2"></h2><p id="d2" style="margin-top:12px;color:var(--soft)"></p>
  <p class="wait" id="w2">Je regarde mes disponibilités…</p><p class="err" id="e2" role="alert"></p>
  <div id="pick" hidden><h3>Quel jour&nbsp;?</h3><div class="months" id="months"></div><div class="days" id="days"></div><div id="tw" hidden><h3 id="dl"></h3><div class="times" id="times"></div></div><button class="btn" id="n2" disabled>Continuer</button></div></div>
@@ -79,18 +80,15 @@ input,textarea{display:block;width:100%;margin-top:6px;min-height:52px;padding:1
 </section>
 </main>
 <script>{
-const API='https://script.google.com/macros/s/AKfycbwvYanN5dgYCfRGoPndwH-VZOC-rRr7QhoT8HnD8g89Wnk2ICYHTDZ3DkDeV1pWy30X/exec';
+const API='https://script.google.com/macros/s/AKfycbwvYanN5dgYCfRGoPndwH-VZOC-rRr7QhoT8HnD8g89Wnk2ICYHTDZ3DkDeV1pWy30X/exec',LG='fr',I={"newt": "Choisir une nouvelle heure", "conf": "Confirmer cette nouvelle heure", "cont": "Continuer", "wait": "Un instant…", "yes": "J’ai lu et j’accepte", "yesb": "J’accepte et je réserve", "oops": "Oups, la connexion n’a pas fonctionné. Réessayez, ou appelez-moi au 819 635-2731.", "none": "Je n’ai plus de place libre dans les prochaines semaines pour cette séance. Appelez-moi au 819 635-2731 et on trouvera un moment.", "moved": "C’est fait. Votre nouvelle heure : ", "sent": " Un courriel de confirmation vient de partir.", "taken": "Cette heure vient d’être prise. Choisissez-en une autre.", "taken2": "Oh, cette heure vient d’être prise. Choisissez-en une autre, vos coordonnées sont gardées.", "tard": "La séance est dans moins de 24 heures. Appelez-moi au 819 635-2731.", "enom": "Écrivez votre prénom et votre nom.", "email": "Vérifiez votre adresse courriel.", "etel": "Écrivez un numéro à 10 chiffres.", "epol": "Écrivez votre nom et votre courriel pour accepter.", "thanks": "Merci. Votre acceptation est enregistrée (", "lost": "Je ne trouve pas cette séance. Elle a peut-être déjà été annulée. Au besoin, appelez-moi au 819 635-2731.", "canned": "Votre séance est annulée, sans frais. Un courriel de confirmation vient de partir.", "h": " h ", "T": {"ind": ["Accompagnement individuel", "Un espace pour vous déposer, y voir plus clair et vous reconnecter à vous-même.", "90 min · 150 $ + taxes", "Y a-t-il quelque chose que vous aimeriez me dire avant ?"], "cou": ["Accompagnement de couple", "Un espace neutre et sans jugement pour vous écouter, comprendre et vous rapprocher.", "90 min · 175 $ + taxes · le mercredi", "Quels sont vos deux prénoms, et qu’est-ce qui vous amène ?"], "bain": ["Bain sonore", "Confortablement installé·e, vous recevez les sons et leurs vibrations. Il n’y a rien à faire.", "60 min · 120 $ + taxes", "Y a-t-il quelque chose que je devrais savoir avant la séance ?"]}};
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
-const T={
- ind:{n:'Accompagnement individuel',d:'Un espace pour vous déposer, y voir plus clair et vous reconnecter à vous-même.',m:'90 min · 150 $ + taxes',q:'Y a-t-il quelque chose que vous aimeriez me dire avant ?'},
- cou:{n:'Accompagnement de couple',d:'Un espace neutre et sans jugement pour vous écouter, comprendre et vous rapprocher.',m:'90 min · 175 $ + taxes · le mercredi',q:'Quels sont vos deux prénoms, et qu’est-ce qui vous amène ?'},
- bain:{n:'Bain sonore',d:'Confortablement installé·e, vous recevez les sons et leurs vibrations. Il n’y a rien à faire.',m:'60 min · 120 $ + taxes',q:'Y a-t-il quelque chose que je devrais savoir avant la séance ?'}};
+const T=Object.fromEntries(Object.entries(I.T).map(([k,v])=>[k,{n:v[0],d:v[1],m:v[2],q:v[3]}]));
 let st={s:null,d:null,t:null,J:[],move:false},busy=false;
-const f=(d,o)=>new Intl.DateTimeFormat('fr-CA',o).format(d),D=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)},H=t=>t.replace(':',' h ').replace(' 00','').replace(/^0/,'');
+const f=(d,o)=>new Intl.DateTimeFormat('fr-CA',o).format(d),D=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c)},H=t=>I.h?t.replace(':',' h ').replace(' 00','').replace(/^0/,''):f(new Date(2000,0,1,+t.slice(0,2),+t.slice(3)),{hour:'numeric',minute:'2-digit'});
 const when=()=>f(D(st.d),{weekday:'long',day:'numeric',month:'long'})+', '+H(st.t);
 const get=p=>fetch(API+'?'+new URLSearchParams(p)).then(r=>r.json());
 const post=o=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>r.json());
-const oops='Oups, la connexion n’a pas fonctionné. Réessayez, ou appelez-moi au 819 635-2731.';
+const oops=I.oops;
 function view(v){['resa','pol','gerer'].forEach(x=>$('v-'+x).hidden=x!=v);scrollTo(0,0)}
 function step(s){['s1','s2','s3','s5'].forEach(i=>$(i).hidden=i!=s);view('resa')}
 $('svc').innerHTML=Object.keys(T).map(k=>`<button data-s="${k}"><h3>${T[k].n}</h3><span>${T[k].d}</span><small>${T[k].m}</small></button>`).join('');
@@ -103,11 +101,11 @@ function drawPick(){
  $('n2').disabled=!st.t;
 }
 function load(msg){
- const x=T[st.s];$('t2').textContent=st.move?'Choisir une nouvelle heure':x.n;$('d2').textContent=x.m;$('ql').textContent=x.q;
- $('b2').hidden=st.move;$('n2').textContent=st.move?'Confirmer cette nouvelle heure':'Continuer';
+ const x=T[st.s];$('t2').textContent=st.move?I.newt:x.n;$('d2').textContent=x.m;$('ql').textContent=x.q;
+ $('b2').hidden=st.move;$('n2').textContent=st.move?I.conf:I.cont;
  st.d=st.t=null;$('pick').hidden=true;$('w2').hidden=false;$('e2').textContent=msg||'';step('s2');
  get(st.move?{a:'creneaux',s:st.s,g:q.get('g')}:{a:'creneaux',s:st.s}).then(r=>{$('w2').hidden=true;if(!r.ok)throw 0;st.J=r.jours;
-  if(!st.J.length){$('e2').textContent='Je n’ai plus de place libre dans les prochaines semaines pour cette séance. Appelez-moi au 819 635-2731 et on trouvera un moment.';return}
+  if(!st.J.length){$('e2').textContent=I.none;return}
   st.d=st.J[0].d;$('pick').hidden=false;drawPick()}).catch(()=>{$('w2').hidden=true;$('e2').textContent=oops});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -117,33 +115,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.m){const k=st.J.find(x=>x.d.startsWith(d.m));if(k){st.d=k.d;st.t=null;drawPick();const e=document.querySelector('[data-d="'+k.d+'"]');if(e)$('days').scrollLeft=e.offsetLeft-$('days').offsetLeft-4}}
  else if(d.go)step(d.go)});
 $('n2').onclick=()=>{if(!st.move){$('sum').textContent=T[st.s].n+' · '+when();return step('s3')}
- if(busy)return;busy=true;$('n2').textContent='Un instant…';
- post({a:'deplacer',g:q.get('g'),k:q.get('k'),d:st.d,t:st.t}).then(r=>{busy=false;
-  if(r.ok){view('gerer');$('gbtn').hidden=true;$('gsum').textContent='C’est fait. Votre nouvelle heure : '+r.quand+'. Un courriel de confirmation vient de partir.'}
-  else if(r.err=='pris')load('Cette heure vient d’être prise. Choisissez-en une autre.');
-  else{$('e2').textContent=r.err=='tard'?'La séance est dans moins de 24 heures. Appelez-moi au 819 635-2731.':oops;$('n2').textContent='Confirmer cette nouvelle heure'}}).catch(()=>{busy=false;$('e2').textContent=oops})};
+ if(busy)return;busy=true;$('n2').textContent=I.wait;
+ post({a:'deplacer',g:q.get('g'),k:q.get('k'),d:st.d,t:st.t,l:LG}).then(r=>{busy=false;
+  if(r.ok){view('gerer');$('gbtn').hidden=true;$('gsum').textContent=I.moved+r.quand+'.'+I.sent}
+  else if(r.err=='pris')load(I.taken);
+  else{$('e2').textContent=r.err=='tard'?I.tard:oops;$('n2').textContent=I.conf}}).catch(()=>{busy=false;$('e2').textContent=oops})};
 const g=i=>$(i).value.trim();
-$('s3').onsubmit=e=>{e.preventDefault();const m=!g('nom')?['nom','Écrivez votre prénom et votre nom.']:!/^\S+@\S+\.\S+$/.test(g('mail'))?['mail','Vérifiez votre adresse courriel.']:g('tel').replace(/\D/g,'').length<10?['tel','Écrivez un numéro à 10 chiffres.']:null;
+$('s3').onsubmit=e=>{e.preventDefault();const m=!g('nom')?['nom',I.enom]:!/^\S+@\S+\.\S+$/.test(g('mail'))?['mail',I.email]:g('tel').replace(/\D/g,'').length<10?['tel',I.etel]:null;
  $('err').textContent=m?m[1]:'';if(m)return $(m[0]).focus();
- $('pf').hidden=true;$('pback').hidden=false;$('yes').textContent='J’accepte et je réserve';$('perr').textContent='';view('pol')};
+ $('pf').hidden=true;$('pback').hidden=false;$('yes').textContent=I.yesb;$('perr').textContent='';view('pol')};
 $('pback').onclick=()=>step('s3');
 $('yes').onclick=()=>{if(busy)return;const solo=!$('pf').hidden;
- if(solo){if(!g('pnom')||!/^\S+@\S+\.\S+$/.test(g('pmail'))){$('perr').textContent='Écrivez votre nom et votre courriel pour accepter.';return}}
- busy=true;$('perr').textContent='';$('yes').textContent='Un instant…';
- const call=solo?post({a:'accepter',nom:g('pnom'),mail:g('pmail')}):post({a:'reserver',s:st.s,d:st.d,t:st.t,nom:g('nom'),mail:g('mail'),tel:g('tel'),note:g('note'),accepte:true});
+ if(solo){if(!g('pnom')||!/^\S+@\S+\.\S+$/.test(g('pmail'))){$('perr').textContent=I.epol;return}}
+ busy=true;$('perr').textContent='';$('yes').textContent=I.wait;
+ const call=solo?post({a:'accepter',nom:g('pnom'),mail:g('pmail'),l:LG}):post({a:'reserver',s:st.s,d:st.d,t:st.t,nom:g('nom'),mail:g('mail'),tel:g('tel'),note:g('note'),accepte:true,l:LG});
  call.then(r=>{busy=false;
-  if(solo){if(!r.ok)throw 0;$('acc').hidden=true;$('done').hidden=false;$('done').textContent='Merci. Votre acceptation est enregistrée ('+r.quand+').';return}
+  if(solo){if(!r.ok)throw 0;$('acc').hidden=true;$('done').hidden=false;$('done').textContent=I.thanks+r.quand+').';return}
   if(r.ok){$('ok').textContent=T[st.s].n+' · '+r.quand;$('okm').textContent=g('mail');return step('s5')}
-  $('yes').textContent='J’accepte et je réserve';
-  if(r.err=='pris')load('Oh, cette heure vient d’être prise. Choisissez-en une autre, vos coordonnées sont gardées.');else throw 0}).catch(()=>{busy=false;$('yes').textContent=solo?'J’ai lu et j’accepte':'J’accepte et je réserve';$('perr').textContent=oops})};
-function gerer(){view('gerer');get({a:'voir',g:q.get('g'),k:q.get('k')}).then(r=>{$('gw').hidden=true;
- if(!r.ok){$('ge').textContent='Je ne trouve pas cette séance. Elle a peut-être déjà été annulée. Au besoin, appelez-moi au 819 635-2731.';return}
+  $('yes').textContent=I.yesb;
+  if(r.err=='pris')load(I.taken2);else throw 0}).catch(()=>{busy=false;$('yes').textContent=solo?I.yes:I.yesb;$('perr').textContent=oops})};
+function gerer(){view('gerer');get({a:'voir',g:q.get('g'),k:q.get('k'),l:LG}).then(r=>{$('gw').hidden=true;
+ if(!r.ok){$('ge').textContent=I.lost;return}
  st.s=r.s;$('gi').hidden=false;$('gsum').textContent=T[r.s].n+' · '+r.quand;$('glate').hidden=!r.tard;$('gbtn').hidden=r.tard}).catch(()=>{$('gw').hidden=true;$('ge').textContent=oops})}
 $('gmove').onclick=()=>{st.move=true;load()};
 $('gcan').onclick=()=>{$('gbtn').hidden=true;$('gconf').hidden=false};
 $('gno').onclick=()=>{$('gbtn').hidden=false;$('gconf').hidden=true};
-$('gyes').onclick=()=>{if(busy)return;busy=true;$('gyes').textContent='Un instant…';post({a:'annuler',g:q.get('g'),k:q.get('k')}).then(r=>{busy=false;$('gconf').hidden=true;
- $('gsum').textContent=r.ok?'Votre séance est annulée, sans frais. Un courriel de confirmation vient de partir.':r.err=='tard'?'La séance est dans moins de 24 heures. Appelez-moi au 819 635-2731.':oops}).catch(()=>{busy=false;$('ge').textContent=oops})};
+$('gyes').onclick=()=>{if(busy)return;busy=true;$('gyes').textContent=I.wait;post({a:'annuler',g:q.get('g'),k:q.get('k'),l:LG}).then(r=>{busy=false;$('gconf').hidden=true;
+ $('gsum').textContent=r.ok?I.canned:r.err=='tard'?I.tard:oops}).catch(()=>{busy=false;$('ge').textContent=oops})};
 if(!API){$('off').hidden=false;$('v-resa').hidden=true}
 else if(q.get('g'))gerer();else if(q.get('p')=='politiques')view('pol');
 }</script></body></html>
