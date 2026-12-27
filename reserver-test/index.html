@@ -28,6 +28,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .days{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 14px;margin:14px -4px 10px;scroll-snap-type:x proximity}
 .days button{flex:none;width:80px;padding:12px 4px;border:0;border-radius:18px;background:var(--paper);line-height:1.25;scroll-snap-align:start;font-size:15px}
 .days b{display:block;font:600 2rem/1.1 var(--serif)}
+.months{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.months button{min-height:44px;padding:0 18px;border:1px solid #A59C8C;border-radius:99px;background:none;font-weight:600}.months [aria-pressed=true]{background:var(--olive);color:var(--paper);border-color:var(--olive)}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:14px 0 26px}
 .times button{min-height:54px;border:0;border-radius:99px;background:var(--paper);font-weight:600}
 .days [aria-pressed=true],.times [aria-pressed=true]{background:var(--deep);color:#fff}
@@ -52,7 +53,7 @@ input,textarea{display:block;width:100%;margin-top:6px;min-height:52px;padding:1
 <div id="s1"><div class="hi"><div><h1>De quoi avez-vous besoin en ce moment&nbsp;?</h1><p>Choisissez ce qui vous parle. Si vous hésitez, appelez-moi au <a href="tel:+18196352731">819&nbsp;635-2731</a>.</p></div><img src="portrait.jpg" alt="Katiana Cordoba, souriante"></div><div class="svc" id="svc"></div></div>
 <div id="s2" hidden><button class="back" data-go="s1" id="b2">← Changer de séance</button><h2 id="t2"></h2><p id="d2" style="margin-top:12px;color:var(--soft)"></p>
  <p class="wait" id="w2">Je regarde mes disponibilités…</p><p class="err" id="e2" role="alert"></p>
- <div id="pick" hidden><h3>Quel jour&nbsp;?</h3><div class="days" id="days"></div><div id="tw" hidden><h3 id="dl"></h3><div class="times" id="times"></div></div><button class="btn" id="n2" disabled>Continuer</button></div></div>
+ <div id="pick" hidden><h3>Quel jour&nbsp;?</h3><div class="months" id="months"></div><div class="days" id="days"></div><div id="tw" hidden><h3 id="dl"></h3><div class="times" id="times"></div></div><button class="btn" id="n2" disabled>Continuer</button></div></div>
 <form id="s3" hidden novalidate><button type="button" class="back" data-go="s2">← Changer l’heure</button><h2>À qui ai-je le plaisir de parler&nbsp;?</h2><p class="sum" id="sum"></p>
  <label>Prénom et nom<input id="nom" autocomplete="name"></label><label>Courriel<input id="mail" type="email" autocomplete="email"></label><label>Téléphone<input id="tel" type="tel" autocomplete="tel"></label>
  <label><span id="ql"></span> <small>(facultatif)</small><textarea id="note" rows="3"></textarea></label><p class="err" id="err" role="alert"></p><button class="btn">Continuer vers mes politiques</button></form>
@@ -96,6 +97,8 @@ function step(s){['s1','s2','s3','s5'].forEach(i=>$(i).hidden=i!=s);view('resa')
 $('svc').innerHTML=Object.keys(T).map(k=>`<button data-s="${k}"><h3>${T[k].n}</h3><span>${T[k].d}</span><small>${T[k].m}</small></button>`).join('');
 function drawPick(){
  $('days').innerHTML=st.J.map(j=>`<button data-d="${j.d}" aria-pressed="${j.d==st.d}">${f(D(j.d),{weekday:'short'})}<b>${D(j.d).getDate()}</b>${f(D(j.d),{month:'short'})}</button>`).join('');
+ const M=[...new Set(st.J.map(j=>j.d.slice(0,7)))],cur=(st.d||'').slice(0,7);
+ $('months').innerHTML=M.length>1?M.map(m=>`<button data-m="${m}" aria-pressed="${m==cur}">${f(D(m+'-1'),{month:'long'})}</button>`).join(''):'';
  const j=st.J.find(x=>x.d==st.d);$('tw').hidden=!j;
  if(j){$('dl').textContent=f(D(j.d),{weekday:'long',day:'numeric',month:'long'});$('times').innerHTML=j.t.map(t=>`<button data-t="${t}" aria-pressed="${t==st.t}">${H(t)}</button>`).join('')}
  $('n2').disabled=!st.t;
@@ -112,6 +115,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.s){st.s=d.s;st.move=false;load()}
  else if(d.d){const x=$('days').scrollLeft;st.d=d.d;st.t=null;drawPick();$('days').scrollLeft=x}
  else if(d.t){const x=$('days').scrollLeft;st.t=d.t;drawPick();$('days').scrollLeft=x;$('n2').scrollIntoView({block:'nearest'})}
+ else if(d.m){const k=st.J.find(x=>x.d.startsWith(d.m));if(k){st.d=k.d;st.t=null;drawPick();const e=document.querySelector('[data-d="'+k.d+'"]');if(e)$('days').scrollLeft=e.offsetLeft-$('days').offsetLeft-4}}
  else if(d.go)step(d.go)});
 $('n2').onclick=()=>{if(!st.move){$('sum').textContent=T[st.s].n+' · '+when();return step('s3')}
  if(busy)return;busy=true;$('n2').textContent='Un instant…';
