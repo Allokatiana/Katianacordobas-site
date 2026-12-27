@@ -34,7 +34,7 @@ void main(){
  if(kind<.5){
   float u=q.x,v=q.y,au=abs(u);
   float t=smoothstep(.12,1.,v+.10*au);
-  vec3 base=vec3(1.,.955,.80),mid=vec3(.995,.895,.875),tip=vec3(.925,.60,.665);
+  vec3 base=vec3(.995,.945,.80),mid=vec3(.985,.880,.845),tip=vec3(.850,.545,.575);
   c=mix(base,mid,smoothstep(.0,.42,v));c=mix(c,tip,pow(t,2.3)*.88);
   // fine veins that run from the base and gather at the tip
   float g=ns(u*17.+seedf*40.+.6*sin(v*3.))*.6+ns(u*41.+seedf*11.)*.4;
@@ -42,9 +42,9 @@ void main(){
   c=mix(c,c*vec3(.97,.90,.92),(1.-smoothstep(0.,.055,au))*.35*smoothstep(1.,.3,v));
   float sh=mix(.60,1.06,smoothstep(.12,.98,d));
   sh*=mix(.74,1.,smoothstep(.0,.42,v));                       // soft shade where petals meet
-  c*=mix(vec3(.86,.70,.76),vec3(1.),smoothstep(.55,1.02,sh))*mix(1.,sh,.55);
+  c*=mix(vec3(.84,.69,.71),vec3(1.),smoothstep(.55,1.02,sh))*mix(1.,sh,.55);
   c+=vec3(1.,.80,.70)*back*.16;                                // daylight through the petal
-  c+=vec3(1.,.88,.62)*glow*(.34*exp(-3.2*length(W-vec3(0.,.42,0.)))+.06);
+  c+=vec3(1.,.88,.62)*glow*(.27*exp(-3.2*length(W-vec3(0.,.42,0.)))+.06);
   float rim=pow(1.-max(dot(n,V),0.),2.5);c+=vec3(1.,.95,.92)*rim*.13;
   // the edges dissolve
   float wr=.68*(.13+.87*pow(v,.72))*pow(max(1.-pow(v,3.1),0.),.6),edge=min((1.-au)*wr,(1.-v)*.95)+.018*(ns(v*9.+u*4.+seedf*50.)-.5);
@@ -55,7 +55,7 @@ void main(){
   c*=.72+.42*d;c+=vec3(1.,.86,.5)*glow*.22;
  }else if(kind<2.5){
   float v=q.y,t=(q.x+1.)*3.14159;float vein=pow(abs(cos(t*7.+.5*sin(t*3.)+.25*sin(v*9.+t*5.))),70.)*(.5+.5*ns(t*3.));
-  c=mix(vec3(.60,.66,.44),vec3(.42,.52,.36),v)*(.93+.14*ns(t*4.+v*5.));c+=vec3(.10,.11,.08)*vein*(1.-v*.7);c*=.72+.4*d;
+  c=mix(vec3(.60,.62,.45),vec3(.47,.53,.39),v)*(.93+.14*ns(t*4.+v*5.));c+=vec3(.10,.11,.08)*vein*(1.-v*.7);c*=.72+.4*d;
   c*=mix(.62,1.,smoothstep(.12,.8,v));c+=vec3(1.,.86,.6)*glow*.16*(1.-v);
   al=(1.-smoothstep(.45,1.,v))*.82;
  }else{c=mix(vec3(.97,.89,.66),vec3(.93,.72,.38),smoothstep(.74,.88,q.y));c*=.74+.28*q.y;c+=vec3(1.,.86,.62)*glow*.07;al=.92*(1.-smoothstep(.45,1.,abs(q.x)))*(1.-.6*smoothstep(.93,1.,q.y));}
@@ -78,7 +78,7 @@ const SB=buf(gl.ARRAY_BUFFER,new Float32Array(st)),SN=st.length/5;
 const R=[[6,.92,.37,.70,-1.50,1.36,-.92,1.7,.92,.26],[7,1.12,.42,.80,-1.70,1.36,-.86,1.6,.90,.18],[8,1.28,.44,.86,-1.85,1.50,-.92,1.5,.86,.10],[8,1.35,.44,.90,-1.95,1.66,-.94,1.45,.78,0]];
 const PT=[];R.forEach((r,i)=>{for(let k=0;k<r[0];k++)PT.push({i,r,th:(k+i*.47+(rnd()-.5)*.26)/r[0]*6.2832+.35,L:r[1]*(.93+rnd()*.13),W:r[2]*(.93+rnd()*.15),j:(rnd()-.5)*.13,s:rnd(),d:rnd()*.05})});
 const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
-const el=.45,dist=6.1,eye=[0,.62+Math.sin(el)*dist,Math.cos(el)*dist];
+const el=.45,dist=6.1,eye=[0,.54+Math.sin(el)*dist,Math.cos(el)*dist];
 function view(asp){const f=1/Math.tan(.235),n=.1,F=20,p=[f/asp,0,0,0,0,f,0,0,0,0,(F+n)/(n-F),-1,0,0,2*F*n/(n-F),0];
  const c=Math.cos(el),s=Math.sin(el),t=[0,.62,0],v=[1,0,0,0,0,c,s,0,0,-s,c,0,0,-(c*eye[1]-s*eye[2]),-(s*eye[1]+c*eye[2]),1];return mul(new Float32Array(p),new Float32Array(v))}
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*x*(x*(x*6-15)+10)},mix=(a,b,t)=>a+(b-a)*t;
@@ -91,11 +91,11 @@ function frame(t){
   const o=t/OPEN,br=breath(t-OPEN+.6),grow=ease(o*1.1),g=.18+.42*grow+.40*br;dusk+=(duskTo-dusk)*.06;
   box.style.setProperty('--g',g.toFixed(3));
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  const M=view(w/h),sc=(.90+.10*grow)*(1+.045*br),y0=.16;
+  if(box.isConnected===false)return;const M=view(w/h),sc=(.90+.10*grow)*(1+.045*br),y0=.16;
   const use=(q,k,op,s)=>{gl.useProgram(q.p);const u=q.u;gl.uniformMatrix4fv(u.M,false,M);gl.uniform3fv(u.eye,eye);gl.uniform1f(u.kind,k);gl.uniform1f(u.glow,g);gl.uniform1f(u.dusk,dusk);gl.uniform1f(u.op,op);gl.uniform1f(u.seedf,s);gl.uniform4f(u.C,sc,k===2?0:y0,1.55,.55+.45*grow)};
   const grid=()=>{gl.bindBuffer(gl.ARRAY_BUFFER,VB);gl.enableVertexAttribArray(G.uv);gl.vertexAttribPointer(G.uv,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,IB)};
   const draw=()=>gl.drawElements(gl.TRIANGLES,ib.length,gl.UNSIGNED_SHORT,0);
-  grid();use(G,2,1,0);gl.uniform4f(G.u.A,0,1,1,1);gl.uniform4f(G.u.B,0,1,0,0);draw();
+  grid();if(!opt.bare){use(G,2,1,0);gl.uniform4f(G.u.A,0,1,1,1);gl.uniform4f(G.u.B,0,1,0,0);draw();}if(opt.leaf)return;
   const list=PT.map(p=>{const r=p.r,x=ease((o-r[9]*.62-p.d)/(.72)),a=mix(r[3],r[5],x)+p.j*x+br*(.025+.022*p.i),b=mix(r[4],r[6],x)+br*.03;
     const reach=p.L*Math.sin(Math.max(.2,a+b*.5));return {p,a,b,cup:mix(r[7],r[8],x),z:Math.sin(p.th)*reach*Math.cos(el)+(p.L*Math.cos(a+b*.5))*Math.sin(el)*.0}});
   list.push({z:0});list.sort((a,b)=>a.z-b.z);
@@ -111,7 +111,7 @@ function frame(t){
 }
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let t0=null,held=null,on=true;
-function loop(n){requestAnimationFrame(loop);if(held!==null||!on||!gl||gl.isContextLost())return;if(t0===null){frame(0);if(!window.kcGate)t0=n+(opt.wait||400);return}frame(still?OPEN*1.2:Math.max(0,(n-t0)/1000))}
+function loop(n){requestAnimationFrame(loop);if(held!==null||!on||!gl||gl.isContextLost())return;if(t0===null){frame((opt.from||0)*OPEN);if(opt.now||!window.kcGate)t0=n+(opt.wait||400);return}frame(still?OPEN*1.2:Math.max(0,(n-t0)/1000+(opt.from||0)*OPEN))}
 new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(box);
 requestAnimationFrame(loop);
 return {at:s=>{held=s;if(s!==null)frame(s)}};
