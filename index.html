@@ -2282,6 +2282,16 @@ body.hl-after .godown{animation-delay:.1s}
   .rv-top::-webkit-scrollbar{display:none}
   .rv-top .quote{flex:0 0 84%;scroll-snap-align:start}
 }
+
+/* ---------- her portrait beside the question ---------- */
+.ask-me{position:relative;z-index:1;margin:0 auto var(--sc-4);width:min(12.5rem,52vw)}
+.v8 .ask-o[aria-pressed="true"]{background-color:var(--sc-accent)!important;color:var(--sc-accent-ink)!important}
+.ask-me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:50%/46%;box-shadow:0 34px 60px -34px rgb(80 40 55/.65),0 0 0 8px rgb(255 250 246/.55)}
+@media (min-width:960px){
+  .ask6{display:grid;grid-template-columns:minmax(0,23rem) minmax(0,42rem);justify-content:center;align-items:start;column-gap:clamp(2rem,5vw,5rem)}
+  .ask-me{width:100%;margin:clamp(1.5rem,5vh,3.5rem) 0 0}
+  .ask6 > .ask-in{width:100%;margin:0;padding-inline:0}
+}
 </style>
 </head>
 <body class="v8">
@@ -2472,6 +2482,7 @@ body.hl-after .godown{animation-delay:.1s}
 <div class="w-scene ws2" data-scene="2">
 <!-- 1b · The question: how are you, really? -->
 <section id="ask" class="ex after-pin ask6" data-breath data-sc-act="flow" aria-labelledby="ask-h">
+  <figure class="ask-me"><img src="assets/katiana-accueil-480.webp" srcset="assets/katiana-accueil-480.webp 480w, assets/katiana-accueil-880.webp 880w" sizes="(min-width:960px) 368px, 200px" width="880" height="1100" alt="Katiana Cordoba, souriante, dans la nature" decoding="async"></figure>
   <div class="wrap ask-in" style="--n:35">
     <div class="ask-petals" aria-hidden="true"><span class="fp fp0" aria-hidden="true"><svg viewBox="0 0 30 22" aria-hidden="true"><path fill="#ECC4B8" d="M15 21C9 17 5 11 4 3 11 5 14 12 15 21Z"/><path fill="#ECC4B8" d="M15 21C21 17 25 11 26 3 19 5 16 12 15 21Z"/><path fill="#D9A193" d="M15 1C19 7 19 15 15 21 11 15 11 7 15 1Z"/><path fill="#EFCB8E" fill-opacity=".7" d="M15 21C13 18 13 15 15 12 17 15 17 18 15 21Z"/></svg></span><span class="fp fp1" aria-hidden="true"><svg viewBox="0 0 30 22" aria-hidden="true"><path fill="#ECC4B8" d="M15 21C9 17 5 11 4 3 11 5 14 12 15 21Z"/><path fill="#ECC4B8" d="M15 21C21 17 25 11 26 3 19 5 16 12 15 21Z"/><path fill="#D9A193" d="M15 1C19 7 19 15 15 21 11 15 11 7 15 1Z"/><path fill="#EFCB8E" fill-opacity=".7" d="M15 21C13 18 13 15 15 12 17 15 17 18 15 21Z"/></svg></span><span class="fp fp2" aria-hidden="true"><svg viewBox="0 0 30 22" aria-hidden="true"><path fill="#ECC4B8" d="M15 21C9 17 5 11 4 3 11 5 14 12 15 21Z"/><path fill="#ECC4B8" d="M15 21C21 17 25 11 26 3 19 5 16 12 15 21Z"/><path fill="#D9A193" d="M15 1C19 7 19 15 15 21 11 15 11 7 15 1Z"/><path fill="#EFCB8E" fill-opacity=".7" d="M15 21C13 18 13 15 15 12 17 15 17 18 15 21Z"/></svg></span><span class="fp fp3" aria-hidden="true"><svg viewBox="0 0 30 22" aria-hidden="true"><path fill="#ECC4B8" d="M15 21C9 17 5 11 4 3 11 5 14 12 15 21Z"/><path fill="#ECC4B8" d="M15 21C21 17 25 11 26 3 19 5 16 12 15 21Z"/><path fill="#D9A193" d="M15 1C19 7 19 15 15 21 11 15 11 7 15 1Z"/><path fill="#EFCB8E" fill-opacity=".7" d="M15 21C13 18 13 15 15 12 17 15 17 18 15 21Z"/></svg></span><span class="fp fp4" aria-hidden="true"><svg viewBox="0 0 30 22" aria-hidden="true"><path fill="#ECC4B8" d="M15 21C9 17 5 11 4 3 11 5 14 12 15 21Z"/><path fill="#ECC4B8" d="M15 21C21 17 25 11 26 3 19 5 16 12 15 21Z"/><path fill="#D9A193" d="M15 1C19 7 19 15 15 21 11 15 11 7 15 1Z"/><path fill="#EFCB8E" fill-opacity=".7" d="M15 21C13 18 13 15 15 12 17 15 17 18 15 21Z"/></svg></span></div>
     <span class="ask-lotus" aria-hidden="true"><span class="ask-glow"></span><svg viewBox="0 0 600 420" aria-hidden="true">
@@ -3013,7 +3024,7 @@ body.amb-playing:not(.past-hero) .amb-mini{opacity:0!important;pointer-events:no
     </div>
     <div class="info blk">
       <div data-sc-in data-sc-stagger="70"><h3 class="d">Ma formation</h3><p class="creds-exp">J&#x27;ai commencé à accompagner des personnes il y a plus de 25&nbsp;ans, en nutrition clinique. Depuis six ans, je me consacre à ce travail plus intérieur.</p><ul class="creds"><li>Maîtrise en nutrition clinique, Université de Montréal</li><li>Membre de l&#x27;Association des naturothérapeutes du Québec (ANQ)</li><li>Praticienne en soins sonores, formée au Globe Institute</li><li>Certifiée en PNL et en Time Line Therapy™</li><li>Formation en hypnose, Institut de formation en hypnose et en coaching (IFHEC), Montréal</li><li>Formation en méditation</li><li>Coach de vie</li></ul>
-        <div class="bg-photo"><img src="assets/round.webp" width="560" height="560" alt="Katiana Cordoba" loading="lazy" decoding="async"><p>Katiana Cordoba</p></div></div>
+        <div class="bg-photo"><img src="assets/katiana-ronde.webp" width="560" height="560" alt="Katiana Cordoba" loading="lazy" decoding="async"><p>Katiana Cordoba</p></div></div>
       <div data-sc-in><h2 class="d h2" data-tremble>Tarifs et infos <em>pratiques.</em></h2><dl class="facts"><div><dt>Séance individuelle</dt><dd><b class=price>150 $ + taxes</b></dd></div><div><dt>Séance de couple</dt><dd><b class=price>175 $ + taxes</b></dd></div><div><dt>Bain sonore</dt><dd><b class=price>120 $ + taxes</b></dd></div><div><dt>Lieu</dt><dd><b>En personne seulement</b><small>331, boulevard Saint-Joseph, bureau 301, Gatineau <span class=nb>(Québec) J8Y 3Z2</span></small></dd></div><div><dt>Langues</dt><dd><b>Français, anglais, espagnol</b></dd></div><div><dt>Assurances</dt><dd><b>Reçus de naturothérapeute</b><small>Je suis membre de l&#x27;Association des naturothérapeutes du Québec (ANQ). Le remboursement dépend de ton régime d&#x27;assurance.</small></dd></div><div><dt>Rendez-vous</dt><dd><b>En ligne, téléphone, texto ou courriel</b></dd></div></dl>
         <div class="book-row"><a class="btn" href="https://www.katianacordoba.com/reserver/" target="_blank" rel="noopener" data-book>Réserver une séance <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="text-first">Tu hésites encore? On peut commencer par un appel gratuit pour répondre à tes questions. Appelle-moi ou texte-moi : <span class="nb"><a href="tel:+18196352731">1-819-635-2731</a></span> <button class="cp" type="button" data-v="1-819-635-2731">Copier</button></p></div></div>
     </div>
