@@ -521,6 +521,14 @@ dialog.index[open]{display:grid;align-content:start;justify-items:start}
 .index li a i{flex:none;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:1.5px solid var(--rose-deep)}
 .index li a.past i{background:var(--rose)}
 .index .row{display:flex;gap:10px;flex-wrap:wrap;margin:24px auto 0;width:min(40rem,100%)}
+/* the menu in two groups: about the work, then the free things and contact */
+.index li.m2{margin-top:20px}
+@media (min-width:900px){
+.index ol{grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:max-content;column-gap:clamp(48px,8vw,120px);justify-content:center;width:min(66rem,100%)}
+.index li.m2{margin-top:0}
+.index li a{font-size:clamp(1.9rem,1.2rem + 1.5vw,2.5rem)}
+.index .row{justify-content:center;width:min(66rem,100%);margin-top:40px}
+}
 .index .x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:var(--gut-r)}
 
 /* ---------- act 1: hero ---------- */
@@ -2306,7 +2314,7 @@ body.hl-after .godown{animation-delay:.1s}
 </header>
 <dialog class="index" aria-label="Menú">
   <button class="menu-btn x" type="button" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <ol><li><a href="#breathe" data-to="breathe"><i aria-hidden="true"></i>Respira conmigo</a></li><li><a href="mediter/?v=13#es"><i aria-hidden="true"></i>Meditar</a></li><li><a href="blog/es/"><i aria-hidden="true"></i>El blog de Katiana</a></li><li><a href="livres/es/"><i aria-hidden="true"></i>Los libros de Katiana</a></li><li><a href="#familiar" data-to="familiar"><i aria-hidden="true"></i>¿Te reconoces aquí?</a></li><li><a href="#about" data-to="about"><i aria-hidden="true"></i>Sobre mí</a></li><li><a href="#sound" data-to="sound"><i aria-hidden="true"></i>Sonoterapia</a></li><li><a href="approche/es/"><i aria-hidden="true"></i>Mi enfoque</a></li><li><a href="#practical" data-to="practical"><i aria-hidden="true"></i>Precios e información práctica</a></li><li><a href="#questions" data-to="questions"><i aria-hidden="true"></i>Preguntas</a></li><li><a href="#contact" data-to="contact"><i aria-hidden="true"></i>Contacto</a></li></ol>
+  <ol><li><a href="#familiar" data-to="familiar"><i aria-hidden="true"></i>¿Es para ti?</a></li><li><a href="#about" data-to="about"><i aria-hidden="true"></i>Sobre mí</a></li><li><a href="approche/es/"><i aria-hidden="true"></i>Mi enfoque</a></li><li><a href="#sound" data-to="sound"><i aria-hidden="true"></i>Sonoterapia</a></li><li><a href="#practical" data-to="practical"><i aria-hidden="true"></i>Precios e información práctica</a></li><li><a href="#questions" data-to="questions"><i aria-hidden="true"></i>Preguntas frecuentes</a></li><li class="m2"><a href="mediter/?v=13#es"><i aria-hidden="true"></i>Rincón de meditación</a></li><li><a href="#breathe" data-to="breathe"><i aria-hidden="true"></i>Respira conmigo</a></li><li><a href="livres/es/"><i aria-hidden="true"></i>Los libros de Katiana</a></li><li><a href="blog/es/"><i aria-hidden="true"></i>El blog de Katiana</a></li><li><a href="#contact" data-to="contact"><i aria-hidden="true"></i>Contacto</a></li></ol>
   <div class="row"><a class="btn" href="https://www.katianacordoba.com/reserver/es/" target="_blank" rel="noopener" data-book>Agenda una sesión</a><span class="langs"><a class="lang" href="en.html" hreflang="en" lang="en">English</a><a class="lang" href="./" hreflang="fr" lang="fr">Français</a></span><button class="amb-btn amb-menu" type="button" aria-pressed="false" aria-label="Música y naturaleza"><span class="amb-ic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="amb-t">Música y naturaleza</span><span class="amb-s"><span class="s-on">Encendido</span><span class="s-off">Apagado</span></span></button></div>
 </dialog>
 <div class="kc-progress" aria-hidden="true"><i></i></div>

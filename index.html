@@ -582,6 +582,14 @@ dialog.index[open]{display:grid;align-content:start;justify-items:start}
 .index li a i{flex:none;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:1.5px solid var(--rose-deep)}
 .index li a.past i{background:var(--rose)}
 .index .row{display:flex;gap:10px;flex-wrap:wrap;margin:24px auto 0;width:min(40rem,100%)}
+/* the menu in two groups: about the work, then the free things and contact */
+.index li.m2{margin-top:20px}
+@media (min-width:900px){
+.index ol{grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:max-content;column-gap:clamp(48px,8vw,120px);justify-content:center;width:min(66rem,100%)}
+.index li.m2{margin-top:0}
+.index li a{font-size:clamp(1.9rem,1.2rem + 1.5vw,2.5rem)}
+.index .row{justify-content:center;width:min(66rem,100%);margin-top:40px}
+}
 .index .x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:var(--gut-r)}
 
 /* ---------- act 1: hero ---------- */
@@ -2427,7 +2435,7 @@ body.hl-after .godown{animation-delay:.1s}
 </header>
 <dialog class="index" aria-label="Menu">
   <button class="menu-btn x" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <ol><li><a href="#breathe" data-to="breathe"><i aria-hidden="true"></i>Respire avec moi</a></li><li><a href="mediter/?v=13"><i aria-hidden="true"></i>Méditer</a></li><li><a href="blog/"><i aria-hidden="true"></i>Le blog de Katiana</a></li><li><a href="livres/"><i aria-hidden="true"></i>Les livres de Katiana</a></li><li><a href="evenements/"><i aria-hidden="true"></i>Événements</a></li><li><a href="#familiar" data-to="familiar"><i aria-hidden="true"></i>Ça te ressemble?</a></li><li><a href="#about" data-to="about"><i aria-hidden="true"></i>À propos de moi</a></li><li><a href="#sound" data-to="sound"><i aria-hidden="true"></i>Soins sonores</a></li><li><a href="approche/"><i aria-hidden="true"></i>Mon approche</a></li><li><a href="#practical" data-to="practical"><i aria-hidden="true"></i>Tarifs et infos pratiques</a></li><li><a href="#questions" data-to="questions"><i aria-hidden="true"></i>Questions</a></li><li><a href="#contact" data-to="contact"><i aria-hidden="true"></i>Contact</a></li></ol>
+  <ol><li><a href="#familiar" data-to="familiar"><i aria-hidden="true"></i>Est-ce pour toi?</a></li><li><a href="#about" data-to="about"><i aria-hidden="true"></i>À propos de moi</a></li><li><a href="approche/"><i aria-hidden="true"></i>Mon approche</a></li><li><a href="#sound" data-to="sound"><i aria-hidden="true"></i>Soins sonores</a></li><li><a href="#practical" data-to="practical"><i aria-hidden="true"></i>Tarifs et infos pratiques</a></li><li><a href="#questions" data-to="questions"><i aria-hidden="true"></i>Questions fréquentes</a></li><li class="m2"><a href="mediter/?v=13"><i aria-hidden="true"></i>Coin méditation</a></li><li><a href="#breathe" data-to="breathe"><i aria-hidden="true"></i>Respire avec moi</a></li><li><a href="livres/"><i aria-hidden="true"></i>Les livres de Katiana</a></li><li><a href="blog/"><i aria-hidden="true"></i>Le blog de Katiana</a></li><li><a href="evenements/"><i aria-hidden="true"></i>Événements</a></li><li><a href="#contact" data-to="contact"><i aria-hidden="true"></i>Contact</a></li></ol>
   <div class="row"><a class="btn" href="https://www.katianacordoba.com/reserver/" target="_blank" rel="noopener" data-book>Réserver une séance</a><span class="langs"><a class="lang" href="en.html" hreflang="en" lang="en">English</a><a class="lang" href="es.html" hreflang="es" lang="es">Español</a></span><button class="amb-btn amb-menu" type="button" aria-pressed="false" aria-label="Musique et nature"><span class="amb-ic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="amb-t">Musique et nature</span><span class="amb-s"><span class="s-on">Activé</span><span class="s-off">Désactivé</span></span></button></div>
 </dialog>
 <div class="kc-progress" aria-hidden="true"><i></i></div>
