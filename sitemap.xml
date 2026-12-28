@@ -842,4 +842,25 @@
   <url>
     <loc>https://www.katianacordoba.com/evenements/</loc>
   </url>
+  <url>
+    <loc>https://www.katianacordoba.com/approche/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/approche/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/approche/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/approche/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/approche/"/>
+  </url>
+  <url>
+    <loc>https://www.katianacordoba.com/approche/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/approche/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/approche/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/approche/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/approche/"/>
+  </url>
+  <url>
+    <loc>https://www.katianacordoba.com/approche/es/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/approche/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/approche/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/approche/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/approche/"/>
+  </url>
 </urlset>
