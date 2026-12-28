@@ -302,19 +302,62 @@ def index_page(lang, arts):
 ''' + footer(lang, prefix))
 
 
+# Free resources on the home page: the books on one side, the latest article on the other.
+RES = {
+  'fr': dict(h='Ressources <em>gratuites.</em>', books='Livres', books_path='livres/', title='L’amour est ce qui est',
+             text='Un livre sur l’amour, différent de celui qu’on nous a appris. À lire en ligne ou à télécharger.', see='Voir les livres',
+             blog='Blog', med='Le coin méditation est gratuit aussi', med_href='mediter/?v=13', alt='Couverture du livre L’amour est ce qui est'),
+  'en': dict(h='Free <em>resources.</em>', books='Books', books_path='livres/en/', title='Love Is What Is',
+             text='A book about love, different from the one we were taught. Read it online or download it.', see='See the books',
+             blog='Blog', med='The meditation corner is free too', med_href='mediter/?v=13#en', alt='Cover of the book Love Is What Is'),
+  'es': dict(h='Recursos <em>gratuitos.</em>', books='Libros', books_path='livres/es/', title='El amor es lo que es',
+             text='Un libro sobre el amor, diferente al que nos enseñaron. Para leer en línea o descargar.', see='Ver los libros',
+             blog='Blog', med='El rincón de meditación también es gratis', med_href='mediter/?v=13#es', alt='Portada del libro El amor es lo que es'),
+}
+RES_CSS = """<style>
+.res9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);max-width:66rem;margin:var(--sc-6) auto 0}
+.blog9 .res9 .bl9{margin:0;max-width:none;display:flex;flex-direction:column}
+.res9 .bl9-k{margin:0 0 12px;font-size:.92rem;font-weight:600;color:var(--olive)}
+.res9 .bl9-t{font-size:clamp(1.7rem,1.35rem + 1.1vw,2.2rem)}
+.res9 .bl9-x{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+.res9 .bl9-go{margin-top:auto;padding-top:22px}
+.res9-b{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:clamp(16px,2vw,26px);align-items:center;flex:1}
+.res9-b img{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 22px 38px -20px rgb(90 50 70/.65)}
+.res9-m{margin:22px 0 0;text-align:center}
+:root .res9-m a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:rgb(253 244 241/.88);color:#3A2830!important;text-shadow:none!important;font-weight:500;text-decoration:none}
+:root .res9-m a:hover{background:#FFF8F4}
+@media (max-width:860px){.res9{grid-template-columns:minmax(0,1fr);max-width:36rem}}
+@media (max-width:480px){.res9-b{grid-template-columns:minmax(0,6.6rem) minmax(0,1fr)}}
+</style>"""
+
+
 def home_section(lang, a):
-    t = T[lang]
+    t, r = T[lang], RES[lang]
     href = art_path(a, lang)
     return f'''<!-- blog:latest:start -->
 <section id="blog" class="ex blog9" data-breath data-sc-act="flow" aria-labelledby="blog-h">
+  {RES_CSS}
   <div class="wrap">
-    <h2 id="blog-h" class="d h2" data-sc-in data-tremble>{t['section']}</h2>
+    <h2 id="blog-h" class="d h2" data-sc-in data-tremble>{r['h']}</h2>
+    <div class="res9">
     <article class="bl9" data-sc-in>
+      <p class="bl9-k">{r['books']}</p>
+      <div class="res9-b">
+        <a href="{r['books_path']}" tabindex="-1" aria-hidden="true"><img src="assets/livre-amour-{lang}.webp" width="560" height="791" alt="{r['alt']}" loading="lazy" decoding="async"></a>
+        <div><h3 class="d bl9-t"><a href="{r['books_path']}">{r['title']}</a></h3>
+        <p class="bl9-x">{esc(typo(r['text'], lang))}</p></div>
+      </div>
+      <p class="bl9-go"><a class="bl9-more" href="{r['books_path']}">{r['see']} {ARROW}</a></p>
+    </article>
+    <article class="bl9" data-sc-in>
+      <p class="bl9-k">{r['blog']}</p>
       {date_html(a, lang, 'bl9-date')}
       <h3 class="d bl9-t"><a href="{href}">{title_html(a['t'][lang], lang)}</a></h3>
       <p class="bl9-x">{esc(typo(a['first'][lang], lang))}</p>
       <p class="bl9-go"><a class="bl9-more" href="{href}">{t['more']} {ARROW}</a><a class="bl9-all" href="{blog_path(lang)}">{t['all']}</a></p>
     </article>
+    </div>
+    <p class="res9-m"><a href="{r['med_href']}">{r['med']}</a></p>
   </div>
 </section>
 <!-- blog:latest:end -->'''

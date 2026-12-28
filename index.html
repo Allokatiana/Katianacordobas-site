@@ -2427,7 +2427,7 @@ body.hl-after .godown{animation-delay:.1s}
 </header>
 <dialog class="index" aria-label="Menu">
   <button class="menu-btn x" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <ol><li><a href="#breathe" data-to="breathe"><i aria-hidden="true"></i>Respire avec moi</a></li><li><a href="mediter/?v=13"><i aria-hidden="true"></i>Méditer</a></li><li><a href="evenements/"><i aria-hidden="true"></i>Événements</a></li><li><a href="#familiar" data-to="familiar"><i aria-hidden="true"></i>Ça te ressemble?</a></li><li><a href="#about" data-to="about"><i aria-hidden="true"></i>À propos de moi</a></li><li><a href="#sound" data-to="sound"><i aria-hidden="true"></i>Soins sonores</a></li><li><a href="approche/"><i aria-hidden="true"></i>Mon approche</a></li><li><a href="#practical" data-to="practical"><i aria-hidden="true"></i>Tarifs et infos pratiques</a></li><li><a href="#questions" data-to="questions"><i aria-hidden="true"></i>Questions</a></li><li><a href="blog/"><i aria-hidden="true"></i>Blog</a></li><li><a href="#contact" data-to="contact"><i aria-hidden="true"></i>Contact</a></li></ol>
+  <ol><li><a href="#breathe" data-to="breathe"><i aria-hidden="true"></i>Respire avec moi</a></li><li><a href="mediter/?v=13"><i aria-hidden="true"></i>Méditer</a></li><li><a href="evenements/"><i aria-hidden="true"></i>Événements</a></li><li><a href="#familiar" data-to="familiar"><i aria-hidden="true"></i>Ça te ressemble?</a></li><li><a href="#about" data-to="about"><i aria-hidden="true"></i>À propos de moi</a></li><li><a href="#sound" data-to="sound"><i aria-hidden="true"></i>Soins sonores</a></li><li><a href="approche/"><i aria-hidden="true"></i>Mon approche</a></li><li><a href="#practical" data-to="practical"><i aria-hidden="true"></i>Tarifs et infos pratiques</a></li><li><a href="#questions" data-to="questions"><i aria-hidden="true"></i>Questions</a></li><li><a href="blog/"><i aria-hidden="true"></i>Blog</a></li><li><a href="livres/"><i aria-hidden="true"></i>Livres</a></li><li><a href="#contact" data-to="contact"><i aria-hidden="true"></i>Contact</a></li></ol>
   <div class="row"><a class="btn" href="https://www.katianacordoba.com/reserver/" target="_blank" rel="noopener" data-book>Réserver une séance</a><span class="langs"><a class="lang" href="en.html" hreflang="en" lang="en">English</a><a class="lang" href="es.html" hreflang="es" lang="es">Español</a></span><button class="amb-btn amb-menu" type="button" aria-pressed="false" aria-label="Musique et nature"><span class="amb-ic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="amb-t">Musique et nature</span><span class="amb-s"><span class="s-on">Activé</span><span class="s-off">Désactivé</span></span></button></div>
 </dialog>
 <div class="kc-progress" aria-hidden="true"><i></i></div>
@@ -2931,14 +2931,42 @@ body.amb-playing:not(.past-hero) .amb-mini{opacity:0!important;pointer-events:no
 <!-- 10b · Blog: the latest article (generated, see tools/build_blog.py) -->
 <!-- blog:latest:start -->
 <section id="blog" class="ex blog9" data-breath data-sc-act="flow" aria-labelledby="blog-h">
+  <style>
+.res9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);max-width:66rem;margin:var(--sc-6) auto 0}
+.blog9 .res9 .bl9{margin:0;max-width:none;display:flex;flex-direction:column}
+.res9 .bl9-k{margin:0 0 12px;font-size:.92rem;font-weight:600;color:var(--olive)}
+.res9 .bl9-t{font-size:clamp(1.7rem,1.35rem + 1.1vw,2.2rem)}
+.res9 .bl9-x{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+.res9 .bl9-go{margin-top:auto;padding-top:22px}
+.res9-b{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:clamp(16px,2vw,26px);align-items:center;flex:1}
+.res9-b img{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 22px 38px -20px rgb(90 50 70/.65)}
+.res9-m{margin:22px 0 0;text-align:center}
+:root .res9-m a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:rgb(253 244 241/.88);color:#3A2830!important;text-shadow:none!important;font-weight:500;text-decoration:none}
+:root .res9-m a:hover{background:#FFF8F4}
+@media (max-width:860px){.res9{grid-template-columns:minmax(0,1fr);max-width:36rem}}
+@media (max-width:480px){.res9-b{grid-template-columns:minmax(0,6.6rem) minmax(0,1fr)}}
+</style>
   <div class="wrap">
-    <h2 id="blog-h" class="d h2" data-sc-in data-tremble>Sur le <em>blog.</em></h2>
+    <h2 id="blog-h" class="d h2" data-sc-in data-tremble>Ressources <em>gratuites.</em></h2>
+    <div class="res9">
     <article class="bl9" data-sc-in>
+      <p class="bl9-k">Livres</p>
+      <div class="res9-b">
+        <a href="livres/" tabindex="-1" aria-hidden="true"><img src="assets/livre-amour-fr.webp" width="560" height="791" alt="Couverture du livre L’amour est ce qui est" loading="lazy" decoding="async"></a>
+        <div><h3 class="d bl9-t"><a href="livres/">L’amour est ce qui est</a></h3>
+        <p class="bl9-x">Un livre sur l’amour, différent de celui qu’on nous a appris. À lire en ligne ou à télécharger.</p></div>
+      </div>
+      <p class="bl9-go"><a class="bl9-more" href="livres/">Voir les livres <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </article>
+    <article class="bl9" data-sc-in>
+      <p class="bl9-k">Blog</p>
       
       <h3 class="d bl9-t"><a href="blog/le-pouvoir-des-mots-des-pensees-et-des-emotions/">Le pouvoir des mots, des pensées et des émotions : comment votre regard façonne votre réalité</a></h3>
       <p class="bl9-x">Avez-vous déjà remarqué le pouvoir de vos mots, de vos pensées et de vos émotions? Nous sommes responsables des trois : des mots que nous prononçons, des pensées que nous entretenons et, surtout, de la manière dont nous accueillons nos émotions.</p>
       <p class="bl9-go"><a class="bl9-more" href="blog/le-pouvoir-des-mots-des-pensees-et-des-emotions/">Lire la suite <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="bl9-all" href="blog/">Tous les articles</a></p>
     </article>
+    </div>
+    <p class="res9-m"><a href="mediter/?v=13">Le coin méditation est gratuit aussi</a></p>
   </div>
 </section>
 <!-- blog:latest:end -->
