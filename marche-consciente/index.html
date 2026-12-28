@@ -88,6 +88,16 @@ p{margin:0 0 14px;font-size:1.06rem;text-wrap:pretty}
 footer{padding:30px 0 calc(36px + env(safe-area-inset-bottom,0px));font-size:.9rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer a{color:var(--ink-soft)}
 @media (min-width:700px){.info{padding:36px}.info dl{grid-template-columns:1fr 1fr}}
+
+.liste{margin-top:18px;padding:22px;border-radius:20px;background:var(--paper)}
+.liste label{display:block;font-weight:600;color:var(--ink)}
+.liste input[type=email]{width:100%;min-height:52px;margin-top:8px;padding:0 18px;border:1.5px solid var(--moss);border-radius:14px;background:#fff;color:var(--ink);font:1.05rem var(--sans)}
+.liste .ok{display:flex;gap:12px;align-items:flex-start;margin:14px 0 18px;font-weight:400;font-size:1rem;line-height:1.5;cursor:pointer}
+.liste .ok input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--rose-deep)}
+.liste button{border:0;cursor:pointer}
+.liste :focus-visible{outline:3px solid var(--rose-deep);outline-offset:2px}
+.liste .pot{position:absolute;left:-9999px}
+.liste-m{margin:14px 0 0!important;font-weight:600;color:var(--ink)!important}
 </style>
 </head>
 <body>
@@ -179,8 +189,15 @@ footer a{color:var(--ink-soft)}
 
 <section id="reserver" aria-labelledby="reserver-h">
   <h2 id="reserver-h">La prochaine date</h2>
-  <p class="howto">La prochaine marche n’est pas encore fixée. Envoie-moi un petit mot et je t’écrirai dès que la date sera choisie.</p>
-  <p class="book-go"><a class="btn" href="mailto:allo.katiana@gmail.com?subject=Prochaine%20marche%20consciente">M’écrire un courriel</a></p>
+  <p class="howto">La prochaine marche n’est pas encore fixée. Laisse-moi ton courriel et je t’écrirai dès que la date sera choisie.</p>
+  <form class="liste" novalidate>
+    <label for="l-mail">Ton courriel</label>
+    <input id="l-mail" type="email" autocomplete="email" inputmode="email" required>
+    <label class="ok" for="l-ok"><input id="l-ok" type="checkbox"><span>J’accepte de recevoir un courriel de Katiana quand une date de cercle ou de marche est choisie. Je peux me retirer en tout temps.</span></label>
+    <div class="pot" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Préviens-moi</button>
+    <p class="liste-m" role="status"></p>
+  </form>
   <p>Ou par texto&nbsp;: <a href="sms:+18196352731">819&nbsp;635-2731</a></p>
 </section>
 
@@ -199,6 +216,31 @@ footer a{color:var(--ink-soft)}
   <a href="../">Retour à l’accueil</a>
 </footer>
 </div>
+<script>
+/* Liste des cercles et des marches */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbwvYanN5dgYCfRGoPndwH-VZOC-rRr7QhoT8HnD8g89Wnk2ICYHTDZ3DkDeV1pWy30X/exec';
+  function post(o){ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }); }
+  var tel=' Tu peux aussi m’écrire au 819 635-2731.';
+  document.querySelectorAll('form.liste').forEach(function(f){
+    var m=f.querySelector('.liste-m'), b=f.querySelector('button'), e=f.querySelector('[type=email]'), ok=f.querySelector('[type=checkbox]');
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(!/^\S+@\S+\.\S+$/.test(e.value.trim())){ m.textContent='Vérifie ton adresse courriel.'; e.focus(); return; }
+      if(!ok.checked){ m.textContent='Coche la case pour que je puisse t’écrire.'; ok.focus(); return; }
+      b.disabled=true; m.textContent='Un instant…';
+      post({a:'inscrire',mail:e.value.trim(),accepte:true,site:f.elements.site.value}).then(function(r){
+        if(!r.ok) throw r; m.textContent='C’est noté! Je t’écrirai dès que la date sera choisie.'; f.reset(); b.hidden=true;
+      }).catch(function(){ m.textContent='Ça n’a pas fonctionné. Réessaie dans un instant.'+tel; }).then(function(){ b.disabled=false; });
+    });
+  });
+  var k=new URLSearchParams(location.search).get('retrait'), z=document.getElementById('retrait');
+  if(k&&z){ z.hidden=false; var rb=z.querySelector('button'), rm=z.querySelector('.liste-m');
+    rb.addEventListener('click',function(){ rb.disabled=true; rm.textContent='Un instant…';
+      post({a:'desinscrire',k:k}).then(function(r){ if(!r.ok) throw r; rm.textContent='C’est fait. Tu ne recevras plus ces courriels.'; rb.hidden=true; })
+      .catch(function(){ rb.disabled=false; rm.textContent='Ça n’a pas fonctionné.'+tel; }); }); }
+})();
+</script>
 <script data-goatcounter="https://katianacordoba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

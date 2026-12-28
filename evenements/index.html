@@ -53,6 +53,16 @@ h1{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:clamp(3rem
 footer{padding:30px 0 calc(36px + env(safe-area-inset-bottom,0px));font-size:.9rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer a{color:var(--ink-soft)}
 @media (min-width:720px){.card{grid-template-columns:.8fr 1.2fr}.card .pic{min-height:100%}}
+
+.liste{margin-top:18px;padding:22px;border-radius:20px;background:var(--paper)}
+.liste label{display:block;font-weight:600;color:var(--ink)}
+.liste input[type=email]{width:100%;min-height:52px;margin-top:8px;padding:0 18px;border:1.5px solid var(--moss);border-radius:14px;background:#fff;color:var(--ink);font:1.05rem var(--sans)}
+.liste .ok{display:flex;gap:12px;align-items:flex-start;margin:14px 0 18px;font-weight:400;font-size:1rem;line-height:1.5;cursor:pointer}
+.liste .ok input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--rose-deep)}
+.liste button{border:0;cursor:pointer}
+.liste :focus-visible{outline:3px solid var(--rose-deep);outline-offset:2px}
+.liste .pot{position:absolute;left:-9999px}
+.liste-m{margin:14px 0 0!important;font-weight:600;color:var(--ink)!important}
 </style>
 </head>
 <body>
@@ -64,7 +74,16 @@ footer a{color:var(--ink-soft)}
 <div class="intro">
   <h1>Événements</h1>
   <p>Des rencontres en petit groupe pour ralentir, revenir à soi et partager un moment de présence avec d’autres.</p>
-  <p class="soon">Cercle de présence, soins sonores, cacao&nbsp;: je prépare doucement les prochaines rencontres. La prochaine aura probablement lieu le <b>dimanche 10 janvier</b>, et je mettrai cette page à jour bientôt. Pour rester en contact, un petit mot suffit&nbsp;: <a href="tel:+18196352731">819&nbsp;635-2731</a> (appel ou texto) ou <a href="mailto:allo.katiana@gmail.com?subject=Prochain%20cercle%20de%20pr%C3%A9sence">allo.katiana@gmail.com</a>.</p>
+  <p class="soon">Cercle de présence, soins sonores, cacao&nbsp;: je prépare doucement les prochaines rencontres. La prochaine aura probablement lieu le <b>dimanche 10 janvier</b>, et je mettrai cette page à jour bientôt. Laisse-moi ton courriel et je t’annoncerai la prochaine date.</p>
+  <form class="liste" id="liste" novalidate>
+    <label for="l-mail">Ton courriel</label>
+    <input id="l-mail" type="email" autocomplete="email" inputmode="email" required>
+    <label class="ok" for="l-ok"><input id="l-ok" type="checkbox"><span>J’accepte de recevoir un courriel de Katiana quand une date de cercle ou de marche est choisie. Je peux me retirer en tout temps.</span></label>
+    <div class="pot" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit">Préviens-moi</button>
+    <p class="liste-m" role="status"></p>
+  </form>
+  <div class="liste" id="retrait" hidden><p>Tu ne veux plus recevoir mes courriels sur les cercles et les marches?</p><button class="btn" type="button">Me retirer de la liste</button><p class="liste-m" role="status"></p></div>
 </div>
 
 <div class="cards">
@@ -76,7 +95,7 @@ footer a{color:var(--ink-soft)}
       <p class="sub">Méditation sonore &amp; partage</p>
       <p>Une méditation guidée au son des bols chantants, puis chacun fait chanter son bol. Une tisane ou un cacao chaud, et un moment de partage, sans jugement.</p>
       <ul class="facts"><li>Environ 1 h 30</li><li>8 places</li><li>30 $</li></ul>
-      <div class="acts"><a class="btn" href="../cercle-de-presence/">Découvrir</a><a class="btn ghost" href="mailto:allo.katiana@gmail.com?subject=Prochain%20cercle%20de%20pr%C3%A9sence">Être au courant</a></div>
+      <div class="acts"><a class="btn" href="../cercle-de-presence/">Découvrir</a><a class="btn ghost" href="#liste">Être au courant</a></div>
     </div>
   </article>
 
@@ -88,7 +107,7 @@ footer a{color:var(--ink-soft)}
       <p class="sub">Revenir au présent. Se reconnecter.</p>
       <p>Une marche méditative en forêt au Centre Asticou&nbsp;: environ 20 minutes guidées en présence, puis le temps de marcher et de partager.</p>
       <ul class="facts"><li>Environ 1 h 30</li><li>Contribution volontaire</li></ul>
-      <div class="acts"><a class="btn" href="../marche-consciente/">Découvrir</a><a class="btn ghost" href="mailto:allo.katiana@gmail.com?subject=Prochaine%20marche%20consciente">Être au courant</a></div>
+      <div class="acts"><a class="btn" href="../marche-consciente/">Découvrir</a><a class="btn ghost" href="#liste">Être au courant</a></div>
     </div>
   </article>
 </div>
@@ -102,6 +121,31 @@ footer a{color:var(--ink-soft)}
 /* Quand une date est passée, on affiche « Prochaine date bientôt » au lieu d’une date périmée. */
 (function(){var t=new Date();t.setHours(0,0,0,0);
 document.querySelectorAll('[data-date]').forEach(function(el){var d=new Date(el.getAttribute('data-date')+'T23:59:00');if(d<t)el.textContent='Prochaine date bientôt';});})();
+</script>
+<script>
+/* Liste des cercles et des marches */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbwvYanN5dgYCfRGoPndwH-VZOC-rRr7QhoT8HnD8g89Wnk2ICYHTDZ3DkDeV1pWy30X/exec';
+  function post(o){ return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){ return r.json(); }); }
+  var tel=' Tu peux aussi m’écrire au 819 635-2731.';
+  document.querySelectorAll('form.liste').forEach(function(f){
+    var m=f.querySelector('.liste-m'), b=f.querySelector('button'), e=f.querySelector('[type=email]'), ok=f.querySelector('[type=checkbox]');
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(!/^\S+@\S+\.\S+$/.test(e.value.trim())){ m.textContent='Vérifie ton adresse courriel.'; e.focus(); return; }
+      if(!ok.checked){ m.textContent='Coche la case pour que je puisse t’écrire.'; ok.focus(); return; }
+      b.disabled=true; m.textContent='Un instant…';
+      post({a:'inscrire',mail:e.value.trim(),accepte:true,site:f.elements.site.value}).then(function(r){
+        if(!r.ok) throw r; m.textContent='C’est noté! Je t’écrirai dès que la date sera choisie.'; f.reset(); b.hidden=true;
+      }).catch(function(){ m.textContent='Ça n’a pas fonctionné. Réessaie dans un instant.'+tel; }).then(function(){ b.disabled=false; });
+    });
+  });
+  var k=new URLSearchParams(location.search).get('retrait'), z=document.getElementById('retrait');
+  if(k&&z){ z.hidden=false; var rb=z.querySelector('button'), rm=z.querySelector('.liste-m');
+    rb.addEventListener('click',function(){ rb.disabled=true; rm.textContent='Un instant…';
+      post({a:'desinscrire',k:k}).then(function(r){ if(!r.ok) throw r; rm.textContent='C’est fait. Tu ne recevras plus ces courriels.'; rb.hidden=true; })
+      .catch(function(){ rb.disabled=false; rm.textContent='Ça n’a pas fonctionné.'+tel; }); }); }
+})();
 </script>
 <script data-goatcounter="https://katianacordoba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
