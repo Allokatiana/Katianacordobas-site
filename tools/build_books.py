@@ -68,7 +68,7 @@ def books_page(l):
     also = ' · '.join(f'<a href="{B.rel(pre, book_path(k))}" hreflang="{B.T[k]["html"]}">{n}</a>' for k, n in d['names'].items())
     h = B.head(l, pre, f"{d['title']} · Katiana Cordoba", d['book'] + '. ' + d['text'][0], path, alts, extra=CSS)
     h = h.replace('assets/' + B.T[l]['share'], f'assets/share-livre-{l}.jpg')
-    return h + B.topbar(l, pre, alts) + f'''<main id="main" class="page">
+    return h + B.topbar(l, pre, alts, on_books=True) + f'''<main id="main" class="page">
   <header class="bh"><h1>{d['h1']}</h1>{B.BLOOM}</header>
   <article class="bk">
     <a class="bk-c" href="{b}" tabindex="-1" aria-hidden="true"><img src="{pre}assets/livre-amour-{l}.webp" width="560" height="791" alt="{d['alt']}"></a>

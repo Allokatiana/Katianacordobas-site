@@ -63,50 +63,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/approche/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/approche/"/>
   </url>
-  <!-- livres:start -->
-  <url>
-    <loc>https://www.katianacordoba.com/livres/</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/"/>
-  </url>
-  <url>
-    <loc>https://www.katianacordoba.com/livres/en/</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/"/>
-  </url>
-  <url>
-    <loc>https://www.katianacordoba.com/livres/es/</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/"/>
-  </url>
-  <url>
-    <loc>https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/love-is-what-is/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
-  </url>
-  <url>
-    <loc>https://www.katianacordoba.com/livres/en/love-is-what-is/</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/love-is-what-is/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
-  </url>
-  <url>
-    <loc>https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/love-is-what-is/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
-  </url>
-  <!-- livres:end -->
   <!-- blog:start -->
   <url>
     <loc>https://www.katianacordoba.com/blog/</loc>
@@ -907,4 +863,48 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/blog/guerir-d-abord-soi-meme/"/>
   </url>
   <!-- blog:end -->
+  <!-- livres:start -->
+  <url>
+    <loc>https://www.katianacordoba.com/livres/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/"/>
+  </url>
+  <url>
+    <loc>https://www.katianacordoba.com/livres/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/"/>
+  </url>
+  <url>
+    <loc>https://www.katianacordoba.com/livres/es/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/"/>
+  </url>
+  <url>
+    <loc>https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/love-is-what-is/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
+  </url>
+  <url>
+    <loc>https://www.katianacordoba.com/livres/en/love-is-what-is/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/love-is-what-is/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
+  </url>
+  <url>
+    <loc>https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.katianacordoba.com/livres/en/love-is-what-is/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.katianacordoba.com/livres/es/el-amor-es-lo-que-es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.katianacordoba.com/livres/l-amour-est-ce-qui-est/"/>
+  </url>
+  <!-- livres:end -->
 </urlset>

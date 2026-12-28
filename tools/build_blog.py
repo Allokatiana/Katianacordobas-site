@@ -206,26 +206,26 @@ def head(lang, prefix, title, desc, path, alternates, og_type='website', extra='
 '''
 
 
-def topbar(lang, prefix, lang_links, on_blog=False):
-    t = T[lang]
+def topbar(lang, prefix, lang_links, on_blog=False, on_books=False):
+    t, r = T[lang], RES[lang]
     langs = ''.join(
         f'<a class="lg" href="{rel(prefix, p)}" hreflang="{T[l]["html"]}" lang="{T[l]["html"]}" aria-label="{T[l]["name"]}"'
         + (' aria-current="true"' if l == lang else '') + f'>{T[l]["short"]}</a>'
         for l, p in lang_links.items())
     return f'''<header class="top">
   <a class="brand" href="{rel(prefix, t['home'])}" aria-label="{attr(t['back_home'])}">{MARK}<span class="bn"><b>Katiana Cordoba</b><small>{t['tag']}</small></span></a>
-  <nav class="tnav" aria-label="{t['lang_nav']}"><a class="tb" href="{rel(prefix, blog_path(lang))}"{' aria-current="page"' if on_blog else ''}>{t['blog_title']}</a><span class="lgs">{langs}</span></nav>
+  <nav class="tnav" aria-label="{t['lang_nav']}"><a class="tb" href="{rel(prefix, blog_path(lang))}"{' aria-current="page"' if on_blog else ''}>{t['blog_title']}</a><a class="tb tb-b" href="{rel(prefix, r['books_path'])}"{' aria-current="page"' if on_books else ''}>{r['books']}</a><span class="lgs">{langs}</span></nav>
 </header>
 '''
 
 
 def footer(lang, prefix):
-    t = T[lang]
+    t, r = T[lang], RES[lang]
     return f'''<footer class="foot">
   <div class="foot-in">
     <a class="fbrand" href="{rel(prefix, t['home'])}">{MARK}<span>Katiana Cordoba</span></a>
     <p>{t['tag']} · {t['place']}</p>
-    <p class="flinks"><a href="{rel(prefix, t['home'])}">{t['home_label']}</a><span aria-hidden="true">·</span><a href="{rel(prefix, blog_path(lang))}">{t['blog_title']}</a><span aria-hidden="true">·</span><a href="{rel(prefix, t['home'])}#contact">Contact</a></p>
+    <p class="flinks"><a href="{rel(prefix, t['home'])}">{t['home_label']}</a><span aria-hidden="true">·</span><a href="{rel(prefix, blog_path(lang))}">{t['blog_title']}</a><span aria-hidden="true">·</span><a href="{rel(prefix, r['books_path'])}">{r['books']}</a><span aria-hidden="true">·</span><a href="{rel(prefix, t['home'])}#contact">{'Contacto' if lang == 'es' else 'Contact'}</a></p>
   </div>
 </footer>
 <script data-goatcounter="https://katianacordoba.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -243,6 +243,22 @@ def card(a, lang, prefix, heading='h2'):
   <p class="cx">{esc(typo(a['first'][lang], lang))}</p>
   <a class="more" href="{href}" aria-label="{t['more']}{' : ' if lang == 'fr' else ': '}{attr(a['t'][lang])}">{t['more']} {ARROW}</a>
 </article></li>'''
+
+
+def book_box(lang, prefix):
+    """The free book, offered under every article and under the list of articles."""
+    r = RES[lang]
+    href = rel(prefix, r['books_path'])
+    return f'''<aside class="bbox" aria-labelledby="bbox-h">
+  <a class="bbox-c" href="{href}" tabindex="-1" aria-hidden="true"><img src="{prefix}assets/livre-amour-{lang}.webp" width="560" height="791" alt="" loading="lazy" decoding="async"></a>
+  <div>
+    <p class="bbox-k">{r['free']}</p>
+    <h2 class="ct" id="bbox-h"><a href="{href}">{r['title']}</a></h2>
+    <p class="bbox-x">{esc(typo(r['text'], lang))}</p>
+    <a class="more" href="{href}">{r['see']} {ARROW}</a>
+  </div>
+</aside>
+'''
 
 
 # ---------------------------------------------------------------- pages ----
@@ -282,7 +298,7 @@ def article_page(a, lang, arts):
 {a['body'][lang]}
   </div>
 </article>
-{also}<p class="allrow"><a class="soft" href="{rel(prefix, blog_path(lang))}">{t['all']} {ARROW}</a></p>
+{book_box(lang, prefix)}{also}<p class="allrow"><a class="soft" href="{rel(prefix, blog_path(lang))}">{t['all']} {ARROW}</a></p>
 </main>
 ''' + footer(lang, prefix))
 
@@ -298,19 +314,19 @@ def index_page(lang, arts):
             + f'''<main id="main" class="page">
   <header class="bh"><h1>{t['blog_h1']}</h1>{BLOOM}</header>
   <ul class="cards">{cards}</ul>
-</main>
+{book_box(lang, prefix)}</main>
 ''' + footer(lang, prefix))
 
 
 # Free resources on the home page: the books on one side, the latest article on the other.
 RES = {
-  'fr': dict(h='Ressources <em>gratuites.</em>', books='Livres', books_path='livres/', title='L’amour est ce qui est',
+  'fr': dict(h='Ressources <em>gratuites.</em>', books='Livres', free='Livre gratuit', books_path='livres/', title='L’amour est ce qui est',
              text='Un livre sur l’amour, différent de celui qu’on nous a appris. À lire en ligne ou à télécharger.', see='Voir les livres',
              blog='Blog', med='Le coin méditation est gratuit aussi', med_href='mediter/?v=13', alt='Couverture du livre L’amour est ce qui est'),
-  'en': dict(h='Free <em>resources.</em>', books='Books', books_path='livres/en/', title='Love Is What Is',
+  'en': dict(h='Free <em>resources.</em>', books='Books', free='Free book', books_path='livres/en/', title='Love Is What Is',
              text='A book about love, different from the one we were taught. Read it online or download it.', see='See the books',
              blog='Blog', med='The meditation corner is free too', med_href='mediter/?v=13#en', alt='Cover of the book Love Is What Is'),
-  'es': dict(h='Recursos <em>gratuitos.</em>', books='Libros', books_path='livres/es/', title='El amor es lo que es',
+  'es': dict(h='Recursos <em>gratuitos.</em>', books='Libros', free='Libro gratis', books_path='livres/es/', title='El amor es lo que es',
              text='Un libro sobre el amor, diferente al que nos enseñaron. Para leer en línea o descargar.', see='Ver los libros',
              blog='Blog', med='El rincón de meditación también es gratis', med_href='mediter/?v=13#es', alt='Portada del libro El amor es lo que es'),
 }

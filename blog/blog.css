@@ -43,6 +43,7 @@ img,svg{display:block}
 .lgs{display:inline-flex;gap:6px}
 .lg[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#FFF8F4}
 @media (max-width:640px){
+  .tb-b{display:none}
   .top{gap:8px;padding-inline:14px}
   .bn small{display:none}
   .bn b{font-size:1.15rem}
@@ -90,6 +91,13 @@ img,svg{display:block}
 .prose blockquote p{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.35rem,1.2rem + .6vw,1.65rem);line-height:1.45;color:var(--ink)}
 .prose .sig{margin-top:1.8em;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.9rem;line-height:1;color:var(--accent)}
 
+/* the free book, under the articles */
+.bbox{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:clamp(18px,4vw,34px);align-items:center;max-width:40rem;margin:clamp(44px,7vw,72px) auto 0;padding:clamp(22px,4vw,34px);border-radius:28px;background:var(--gold-soft)}
+.bbox-c img{width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 20px 36px -20px rgb(90 50 70/.65)}
+.bbox-k{margin:0 0 6px;font-weight:600;font-size:.92rem;color:var(--olive)}
+.bbox-x{margin:10px 0 16px;color:#5F4B54}
+@media (max-width:480px){.bbox{grid-template-columns:minmax(0,6.4rem) minmax(0,1fr)}}
+
 /* more to read */
 .also{max-width:60rem;margin:clamp(56px,8vw,88px) auto 0;padding-top:clamp(36px,5vw,52px);border-top:1px solid rgb(58 40 48/.1)}
 .sh{margin:0 0 22px;text-align:center;font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(1.7rem,1.4rem + 1vw,2.2rem);color:var(--ink)}
@@ -106,7 +114,7 @@ img,svg{display:block}
 .flinks a{color:var(--accent);font-weight:600;text-decoration:none;padding:6px 2px}
 .flinks a:hover{text-decoration:underline}
 
-@media print{.glow,.top,.foot,.also,.allrow,.back{display:none}body{background:#fff}}
+@media print{.glow,.top,.foot,.bbox,.also,.allrow,.back{display:none}body{background:#fff}}
 .prose ol{margin:1.2em 0 1.6em;padding-left:1.4em}
 .prose ol li{margin:0 0 .8em;padding-left:.3em}
 .prose ol li::marker{color:var(--gold);font-weight:600}
